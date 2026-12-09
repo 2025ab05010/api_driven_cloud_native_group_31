@@ -1,11 +1,5 @@
 # Telecom Customer Churn Analysis — API-Driven Cloud-Native Solution (Group 31)
 
-![Python](https://shields.io)
-![Prefect](https://shields.io)
-![Postman](https://shields.io)
-![Scikit-Learn](https://shields.io)
-![Tests](https://shields.io)
-
 An end-to-end **Telecom Customer Churn Analysis** and **DataOps automation** project by **Group 31**, combining data preprocessing, exploratory data analysis (EDA), baseline machine learning, automated 2-minute scheduling via **Prefect Cloud**, and REST API integration tested via **Python Requests** and **Postman**.
 
 > 🎥 **Project Walkthrough & Demo Video:** [Watch the Full Demo on Google Drive](https://google.com) *(Replace with your actual shared link)*
