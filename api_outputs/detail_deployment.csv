@@ -1,0 +1,2 @@
+deployment_id,deployment_name,status,schedule (cron),paused,schedule_active,version,entrypoint,work_pool,last_polled,tags
+3516c8b9-70d8-4495-aa77-ca0b50ee1a4c,telco-churn-every-2-min,READY,*/2 * * * *,False,True,1.0.0,pipeline.py:telco_churn_pipeline,served process (flow.serve),2026-12-08 01:27:52 UTC,"assignment-1, dataops, telco-churn"

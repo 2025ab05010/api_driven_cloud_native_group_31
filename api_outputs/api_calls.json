@@ -1,0 +1,2620 @@
+[
+  {
+    "name": "Read flows (filter by name)",
+    "method": "POST",
+    "url": "https://api.prefect.cloud/api/accounts/12b78a30-b0a6-4170-b1c2-54972e90a911/workspaces/5ac4202d-9f75-45b3-a060-fad6ad29027b/flows/filter",
+    "request_body": {
+      "flows": {
+        "name": {
+          "any_": [
+            "telco-churn-dataops-pipeline"
+          ]
+        }
+      },
+      "limit": 5
+    },
+    "expected_status": "200",
+    "status": 200,
+    "passed": true,
+    "elapsed_ms": 455.0,
+    "response": [
+      {
+        "id": "8fd48415-1921-42c5-847b-3f2ce63be81a",
+        "created": "2026-12-06T18:35:26.425940Z",
+        "updated": "2026-12-06T18:35:26.425943Z",
+        "name": "telco-churn-dataops-pipeline",
+        "tags": [],
+        "labels": {},
+        "created_by": {
+          "id": "9ff42ea5-8330-4ad1-87dd-9ac6e3ea201e",
+          "type": "USER",
+          "display_value": "gamma5-glashow-terminus"
+        },
+        "updated_by": null,
+        "archived": false,
+        "archived_at": null
+      }
+    ]
+  },
+  {
+    "name": "Read flow by id",
+    "method": "GET",
+    "url": "https://api.prefect.cloud/api/accounts/12b78a30-b0a6-4170-b1c2-54972e90a911/workspaces/5ac4202d-9f75-45b3-a060-fad6ad29027b/flows/8fd48415-1921-42c5-847b-3f2ce63be81a",
+    "request_body": null,
+    "expected_status": "200",
+    "status": 200,
+    "passed": true,
+    "elapsed_ms": 327.8,
+    "response": {
+      "id": "8fd48415-1921-42c5-847b-3f2ce63be81a",
+      "created": "2026-12-06T18:35:26.425940Z",
+      "updated": "2026-12-06T18:35:26.425943Z",
+      "name": "telco-churn-dataops-pipeline",
+      "tags": [],
+      "labels": {},
+      "created_by": {
+        "id": "9ff42ea5-8330-4ad1-87dd-9ac6e3ea201e",
+        "type": "USER",
+        "display_value": "gamma5-glashow-terminus"
+      },
+      "updated_by": null,
+      "archived": false,
+      "archived_at": null
+    }
+  },
+  {
+    "name": "Read deployments of the flow",
+    "method": "POST",
+    "url": "https://api.prefect.cloud/api/accounts/12b78a30-b0a6-4170-b1c2-54972e90a911/workspaces/5ac4202d-9f75-45b3-a060-fad6ad29027b/deployments/filter",
+    "request_body": {
+      "flows": {
+        "id": {
+          "any_": [
+            "8fd48415-1921-42c5-847b-3f2ce63be81a"
+          ]
+        }
+      },
+      "limit": 10
+    },
+    "expected_status": "200",
+    "status": 200,
+    "passed": true,
+    "elapsed_ms": 372.0,
+    "response": [
+      {
+        "id": "3516c8b9-70d8-4495-aa77-ca0b50ee1a4c",
+        "created": "2026-12-06T18:36:11.061217Z",
+        "updated": "2026-12-08T01:27:52.418248Z",
+        "infra_overrides": {},
+        "name": "telco-churn-every-2-min",
+        "version_id": "06b175d1-4a5d-7081-8000-9a06feb28029",
+        "version": "1.0.0",
+        "version_info": {
+          "type": "prefect:simple",
+          "version": "1.0.0"
+        },
+        "branch": null,
+        "root": null,
+        "base": null,
+        "description": "Runs pre-processing + EDA on the Telco churn dataset every 2 minutes.",
+        "flow_id": "8fd48415-1921-42c5-847b-3f2ce63be81a",
+        "schedule": {
+          "cron": "*/2 * * * *",
+          "timezone": null,
+          "day_or": true
+        },
+        "is_schedule_active": true,
+        "paused": false,
+        "disabled": false,
+        "pending_claim": null,
+        "schedules": [
+          {
+            "id": "acc80c2b-bd39-47bf-9667-9aef41d399cd",
+            "created": "2026-12-08T01:27:48.589400Z",
+            "updated": "2026-12-08T01:27:49.022804Z",
+            "deployment_id": "3516c8b9-70d8-4495-aa77-ca0b50ee1a4c",
+            "schedule": {
+              "cron": "*/2 * * * *",
+              "timezone": null,
+              "day_or": true
+            },
+            "active": true,
+            "last_scheduled_at": "2026-12-08T01:27:49.254926Z",
+            "soonest_scheduled_run": "2026-12-08T01:28:00Z",
+            "latest_scheduled_run": "2026-12-08T03:28:00Z",
+            "max_active_runs": null,
+            "max_scheduled_runs": null,
+            "catchup": false,
+            "parameters": {},
+            "slug": null
+          }
+        ],
+        "concurrency_limit": null,
+        "global_concurrency_limit": null,
+        "concurrency_options": null,
+        "job_variables": {},
+        "parameters": {},
+        "tags": [
+          "assignment-1",
+          "dataops",
+          "telco-churn"
+        ],
+        "labels": {
+          "prefect.flow.id": "8fd48415-1921-42c5-847b-3f2ce63be81a"
+        },
+        "work_queue_name": null,
+        "work_queue_id": null,
+        "last_polled": "2026-12-08T01:27:52.341503Z",
+        "parameter_openapi_schema": {
+          "type": "object",
+          "title": "Parameters",
+          "properties": {
+            "refresh_source": {
+              "type": "boolean",
+              "title": "refresh_source",
+              "default": false,
+              "position": 0
+            },
+            "generate_charts": {
+              "type": "boolean",
+              "title": "generate_charts",
+              "default": true,
+              "position": 1
+            }
+          }
+        },
+        "path": ".",
+        "pull_steps": null,
+        "entrypoint": "pipeline.py:telco_churn_pipeline",
+        "manifest_path": null,
+        "storage_document_id": null,
+        "infrastructure_document_id": null,
+        "created_by": {
+          "id": "9ff42ea5-8330-4ad1-87dd-9ac6e3ea201e",
+          "type": "USER",
+          "display_value": "gamma5-glashow-terminus"
+        },
+        "updated_by": {
+          "id": "9ff42ea5-8330-4ad1-87dd-9ac6e3ea201e",
+          "type": "USER",
+          "display_value": "gamma5-glashow-terminus"
+        },
+        "work_pool_name": null,
+        "status": "READY",
+        "enforce_parameter_schema": true
+      }
+    ]
+  },
+  {
+    "name": "Read deployment by name",
+    "method": "GET",
+    "url": "https://api.prefect.cloud/api/accounts/12b78a30-b0a6-4170-b1c2-54972e90a911/workspaces/5ac4202d-9f75-45b3-a060-fad6ad29027b/deployments/name/telco-churn-dataops-pipeline/telco-churn-every-2-min",
+    "request_body": null,
+    "expected_status": "200",
+    "status": 200,
+    "passed": true,
+    "elapsed_ms": 344.2,
+    "response": {
+      "id": "3516c8b9-70d8-4495-aa77-ca0b50ee1a4c",
+      "created": "2026-12-06T18:36:11.061217Z",
+      "updated": "2026-12-08T01:27:52.418248Z",
+      "infra_overrides": {},
+      "name": "telco-churn-every-2-min",
+      "version_id": "06b175d1-4a5d-7081-8000-9a06feb28029",
+      "version": "1.0.0",
+      "version_info": {
+        "type": "prefect:simple",
+        "version": "1.0.0"
+      },
+      "branch": null,
+      "root": null,
+      "base": null,
+      "description": "Runs pre-processing + EDA on the Telco churn dataset every 2 minutes.",
+      "flow_id": "8fd48415-1921-42c5-847b-3f2ce63be81a",
+      "schedule": {
+        "cron": "*/2 * * * *",
+        "timezone": null,
+        "day_or": true
+      },
+      "is_schedule_active": true,
+      "paused": false,
+      "disabled": false,
+      "pending_claim": null,
+      "schedules": [
+        {
+          "id": "acc80c2b-bd39-47bf-9667-9aef41d399cd",
+          "created": "2026-12-08T01:27:48.589400Z",
+          "updated": "2026-12-08T01:27:49.022804Z",
+          "deployment_id": "3516c8b9-70d8-4495-aa77-ca0b50ee1a4c",
+          "schedule": {
+            "cron": "*/2 * * * *",
+            "timezone": null,
+            "day_or": true
+          },
+          "active": true,
+          "last_scheduled_at": "2026-12-08T01:27:49.254926Z",
+          "soonest_scheduled_run": "2026-12-08T01:28:00Z",
+          "latest_scheduled_run": "2026-12-08T03:28:00Z",
+          "max_active_runs": null,
+          "max_scheduled_runs": null,
+          "catchup": false,
+          "parameters": {},
+          "slug": null
+        }
+      ],
+      "concurrency_limit": null,
+      "global_concurrency_limit": null,
+      "concurrency_options": null,
+      "job_variables": {},
+      "parameters": {},
+      "tags": [
+        "assignment-1",
+        "dataops",
+        "telco-churn"
+      ],
+      "labels": {
+        "prefect.flow.id": "8fd48415-1921-42c5-847b-3f2ce63be81a"
+      },
+      "work_queue_name": null,
+      "work_queue_id": null,
+      "last_polled": "2026-12-08T01:27:52.341503Z",
+      "parameter_openapi_schema": {
+        "type": "object",
+        "title": "Parameters",
+        "properties": {
+          "refresh_source": {
+            "type": "boolean",
+            "title": "refresh_source",
+            "default": false,
+            "position": 0
+          },
+          "generate_charts": {
+            "type": "boolean",
+            "title": "generate_charts",
+            "default": true,
+            "position": 1
+          }
+        }
+      },
+      "path": ".",
+      "pull_steps": null,
+      "entrypoint": "pipeline.py:telco_churn_pipeline",
+      "manifest_path": null,
+      "storage_document_id": null,
+      "infrastructure_document_id": null,
+      "created_by": {
+        "id": "9ff42ea5-8330-4ad1-87dd-9ac6e3ea201e",
+        "type": "USER",
+        "display_value": "gamma5-glashow-terminus"
+      },
+      "updated_by": {
+        "id": "9ff42ea5-8330-4ad1-87dd-9ac6e3ea201e",
+        "type": "USER",
+        "display_value": "gamma5-glashow-terminus"
+      },
+      "work_pool_name": null,
+      "status": "READY",
+      "enforce_parameter_schema": true
+    }
+  },
+  {
+    "name": "Read recent flow runs",
+    "method": "POST",
+    "url": "https://api.prefect.cloud/api/accounts/12b78a30-b0a6-4170-b1c2-54972e90a911/workspaces/5ac4202d-9f75-45b3-a060-fad6ad29027b/flow_runs/filter",
+    "request_body": {
+      "flow_runs": {
+        "deployment_id": {
+          "any_": [
+            "3516c8b9-70d8-4495-aa77-ca0b50ee1a4c"
+          ]
+        },
+        "expected_start_time": {
+          "before_": "2026-12-08T01:28:49.666375Z"
+        }
+      },
+      "sort": "EXPECTED_START_TIME_DESC",
+      "limit": 15
+    },
+    "expected_status": "200",
+    "status": 200,
+    "passed": true,
+    "elapsed_ms": 763.6,
+    "response": [
+      {
+        "id": "06b175d1-50d4-7f6d-8000-39983149a64f",
+        "created": "2026-12-08T01:27:49.116962Z",
+        "updated": "2026-12-08T01:28:17.072685Z",
+        "name": "mellow-tiger",
+        "flow_id": "8fd48415-1921-42c5-847b-3f2ce63be81a",
+        "flow_name": "telco-churn-dataops-pipeline",
+        "flow_version": null,
+        "state_id": "06b175d3-10bc-7b7d-8000-77c6895d397f",
+        "deployment_id": "3516c8b9-70d8-4495-aa77-ca0b50ee1a4c",
+        "deployment_version_id": "06b175d1-4a5d-7081-8000-9a06feb28029",
+        "deployment_version_info": {
+          "type": "prefect:simple",
+          "version": "1.0.0"
+        },
+        "deployment_version": "1.0.0",
+        "work_queue_id": null,
+        "work_queue_name": null,
+        "parameters": {},
+        "idempotency_key": "scheduled 3516c8b9-70d8-4495-aa77-ca0b50ee1a4c acc80c2b-bd39-47bf-9667-9aef41d399cd 2026-12-08 01:28:00+00:00",
+        "context": {},
+        "empirical_policy": {
+          "max_retries": 0,
+          "retry_delay_seconds": 0.0,
+          "retries": null,
+          "retry_delay": null,
+          "pause_keys": [],
+          "resuming": false,
+          "retry_type": null
+        },
+        "tags": [
+          "auto-scheduled",
+          "assignment-1",
+          "dataops",
+          "telco-churn"
+        ],
+        "labels": {
+          "prefect.flow.id": "8fd48415-1921-42c5-847b-3f2ce63be81a",
+          "prefect.deployment.id": "3516c8b9-70d8-4495-aa77-ca0b50ee1a4c"
+        },
+        "parent_task_run_id": null,
+        "state_type": "SCHEDULED",
+        "state_name": "Late",
+        "run_count": 0,
+        "expected_start_time": "2026-12-08T01:28:00Z",
+        "next_scheduled_start_time": "2026-12-08T01:28:00Z",
+        "start_time": null,
+        "end_time": null,
+        "total_run_time": 0.0,
+        "estimated_run_time": 0.0,
+        "estimated_start_time_delta": 50.124981,
+        "auto_scheduled": true,
+        "infrastructure_document_id": null,
+        "infrastructure_pid": null,
+        "created_by": {
+          "id": "acc80c2b-bd39-47bf-9667-9aef41d399cd",
+          "type": "SCHEDULE",
+          "display_value": "_InternalCronSchedule"
+        },
+        "work_pool_id": null,
+        "work_pool_name": null,
+        "state": {
+          "id": "06b175d3-10bc-7b7d-8000-77c6895d397f",
+          "type": "SCHEDULED",
+          "name": "Late",
+          "timestamp": "2026-12-08T01:28:17.046094Z",
+          "message": null,
+          "data": null,
+          "state_details": {
+            "flow_run_id": "06b175d1-50d4-7f6d-8000-39983149a64f",
+            "task_run_id": null,
+            "child_flow_run_id": null,
+            "scheduled_time": "2026-12-08T01:28:00Z",
+            "cache_key": null,
+            "cache_expiration": null,
+            "deferred": null,
+            "untrackable_result": false,
+            "pause_timeout": null,
+            "pause_reschedule": false,
+            "pause_key": null,
+            "run_input_keyset": null,
+            "refresh_cache": null,
+            "retriable": null,
+            "transition_id": null,
+            "task_parameters_id": null,
+            "traceparent": null,
+            "deployment_concurrency_lease_id": null,
+            "failure_code": null
+          }
+        },
+        "job_variables": {}
+      },
+      {
+        "id": "06b17401-61fc-7522-8000-6030018f4767",
+        "created": "2026-12-07T23:24:06.126956Z",
+        "updated": "2026-12-08T01:26:17.056126Z",
+        "name": "pompous-whippet",
+        "flow_id": "8fd48415-1921-42c5-847b-3f2ce63be81a",
+        "flow_name": "telco-churn-dataops-pipeline",
+        "flow_version": null,
+        "state_id": "06b175cb-9057-770e-8000-d51916f375e7",
+        "deployment_id": "3516c8b9-70d8-4495-aa77-ca0b50ee1a4c",
+        "deployment_version_id": "06b15b59-b20a-7200-8000-5bde39479d10",
+        "deployment_version_info": {
+          "type": "prefect:simple",
+          "version": "1.0.0"
+        },
+        "deployment_version": "1.0.0",
+        "work_queue_id": null,
+        "work_queue_name": null,
+        "parameters": {},
+        "idempotency_key": "scheduled 3516c8b9-70d8-4495-aa77-ca0b50ee1a4c c7b89c1a-eeb4-408d-b85b-0fb605c76f55 2026-12-08 01:26:00+00:00",
+        "context": {},
+        "empirical_policy": {
+          "max_retries": 0,
+          "retry_delay_seconds": 0.0,
+          "retries": null,
+          "retry_delay": null,
+          "pause_keys": [],
+          "resuming": false,
+          "retry_type": null
+        },
+        "tags": [
+          "auto-scheduled",
+          "assignment-1",
+          "dataops",
+          "telco-churn"
+        ],
+        "labels": {
+          "prefect.flow.id": "8fd48415-1921-42c5-847b-3f2ce63be81a",
+          "prefect.deployment.id": "3516c8b9-70d8-4495-aa77-ca0b50ee1a4c"
+        },
+        "parent_task_run_id": null,
+        "state_type": "SCHEDULED",
+        "state_name": "Late",
+        "run_count": 0,
+        "expected_start_time": "2026-12-08T01:26:00Z",
+        "next_scheduled_start_time": "2026-12-08T01:26:00Z",
+        "start_time": null,
+        "end_time": null,
+        "total_run_time": 0.0,
+        "estimated_run_time": 0.0,
+        "estimated_start_time_delta": 170.12504,
+        "auto_scheduled": true,
+        "infrastructure_document_id": null,
+        "infrastructure_pid": null,
+        "created_by": {
+          "id": "c7b89c1a-eeb4-408d-b85b-0fb605c76f55",
+          "type": "SCHEDULE",
+          "display_value": "_InternalCronSchedule"
+        },
+        "work_pool_id": null,
+        "work_pool_name": null,
+        "state": {
+          "id": "06b175cb-9057-770e-8000-d51916f375e7",
+          "type": "SCHEDULED",
+          "name": "Late",
+          "timestamp": "2026-12-08T01:26:17.021376Z",
+          "message": null,
+          "data": null,
+          "state_details": {
+            "flow_run_id": "06b17401-61fc-7522-8000-6030018f4767",
+            "task_run_id": null,
+            "child_flow_run_id": null,
+            "scheduled_time": "2026-12-08T01:26:00Z",
+            "cache_key": null,
+            "cache_expiration": null,
+            "deferred": null,
+            "untrackable_result": false,
+            "pause_timeout": null,
+            "pause_reschedule": false,
+            "pause_key": null,
+            "run_input_keyset": null,
+            "refresh_cache": null,
+            "retriable": null,
+            "transition_id": null,
+            "task_parameters_id": null,
+            "traceparent": null,
+            "deployment_concurrency_lease_id": null,
+            "failure_code": null
+          }
+        },
+        "job_variables": {}
+      },
+      {
+        "id": "06b173f9-e181-75fc-8000-4860365cff24",
+        "created": "2026-12-07T23:22:06.097347Z",
+        "updated": "2026-12-08T01:24:22.098896Z",
+        "name": "fuzzy-fulmar",
+        "flow_id": "8fd48415-1921-42c5-847b-3f2ce63be81a",
+        "flow_name": "telco-churn-dataops-pipeline",
+        "flow_version": null,
+        "state_id": "06b175c4-6108-7c4a-8000-4526fad1d0dd",
+        "deployment_id": "3516c8b9-70d8-4495-aa77-ca0b50ee1a4c",
+        "deployment_version_id": "06b15b59-b20a-7200-8000-5bde39479d10",
+        "deployment_version_info": {
+          "type": "prefect:simple",
+          "version": "1.0.0"
+        },
+        "deployment_version": "1.0.0",
+        "work_queue_id": null,
+        "work_queue_name": null,
+        "parameters": {},
+        "idempotency_key": "scheduled 3516c8b9-70d8-4495-aa77-ca0b50ee1a4c c7b89c1a-eeb4-408d-b85b-0fb605c76f55 2026-12-08 01:24:00+00:00",
+        "context": {},
+        "empirical_policy": {
+          "max_retries": 0,
+          "retry_delay_seconds": 0.0,
+          "retries": null,
+          "retry_delay": null,
+          "pause_keys": [],
+          "resuming": false,
+          "retry_type": null
+        },
+        "tags": [
+          "auto-scheduled",
+          "assignment-1",
+          "dataops",
+          "telco-churn"
+        ],
+        "labels": {
+          "prefect.flow.id": "8fd48415-1921-42c5-847b-3f2ce63be81a",
+          "prefect.deployment.id": "3516c8b9-70d8-4495-aa77-ca0b50ee1a4c"
+        },
+        "parent_task_run_id": null,
+        "state_type": "SCHEDULED",
+        "state_name": "Late",
+        "run_count": 0,
+        "expected_start_time": "2026-12-08T01:24:00Z",
+        "next_scheduled_start_time": "2026-12-08T01:24:00Z",
+        "start_time": null,
+        "end_time": null,
+        "total_run_time": 0.0,
+        "estimated_run_time": 0.0,
+        "estimated_start_time_delta": 290.125081,
+        "auto_scheduled": true,
+        "infrastructure_document_id": null,
+        "infrastructure_pid": null,
+        "created_by": {
+          "id": "c7b89c1a-eeb4-408d-b85b-0fb605c76f55",
+          "type": "SCHEDULE",
+          "display_value": "_InternalCronSchedule"
+        },
+        "work_pool_id": null,
+        "work_pool_name": null,
+        "state": {
+          "id": "06b175c4-6108-7c4a-8000-4526fad1d0dd",
+          "type": "SCHEDULED",
+          "name": "Late",
+          "timestamp": "2026-12-08T01:24:22.064664Z",
+          "message": null,
+          "data": null,
+          "state_details": {
+            "flow_run_id": "06b173f9-e181-75fc-8000-4860365cff24",
+            "task_run_id": null,
+            "child_flow_run_id": null,
+            "scheduled_time": "2026-12-08T01:24:00Z",
+            "cache_key": null,
+            "cache_expiration": null,
+            "deferred": null,
+            "untrackable_result": false,
+            "pause_timeout": null,
+            "pause_reschedule": false,
+            "pause_key": null,
+            "run_input_keyset": null,
+            "refresh_cache": null,
+            "retriable": null,
+            "transition_id": null,
+            "task_parameters_id": null,
+            "traceparent": null,
+            "deployment_concurrency_lease_id": null,
+            "failure_code": null
+          }
+        },
+        "job_variables": {}
+      },
+      {
+        "id": "06b173f2-6383-7e28-8000-152cc3115210",
+        "created": "2026-12-07T23:20:06.222436Z",
+        "updated": "2026-12-08T01:22:23.994172Z",
+        "name": "cuddly-eel",
+        "flow_id": "8fd48415-1921-42c5-847b-3f2ce63be81a",
+        "flow_name": "telco-churn-dataops-pipeline",
+        "flow_version": null,
+        "state_id": "06b175bc-ff59-7349-8000-0bdee8b6a873",
+        "deployment_id": "3516c8b9-70d8-4495-aa77-ca0b50ee1a4c",
+        "deployment_version_id": "06b15b59-b20a-7200-8000-5bde39479d10",
+        "deployment_version_info": {
+          "type": "prefect:simple",
+          "version": "1.0.0"
+        },
+        "deployment_version": "1.0.0",
+        "work_queue_id": null,
+        "work_queue_name": null,
+        "parameters": {},
+        "idempotency_key": "scheduled 3516c8b9-70d8-4495-aa77-ca0b50ee1a4c c7b89c1a-eeb4-408d-b85b-0fb605c76f55 2026-12-08 01:22:00+00:00",
+        "context": {},
+        "empirical_policy": {
+          "max_retries": 0,
+          "retry_delay_seconds": 0.0,
+          "retries": null,
+          "retry_delay": null,
+          "pause_keys": [],
+          "resuming": false,
+          "retry_type": null
+        },
+        "tags": [
+          "auto-scheduled",
+          "assignment-1",
+          "dataops",
+          "telco-churn"
+        ],
+        "labels": {
+          "prefect.flow.id": "8fd48415-1921-42c5-847b-3f2ce63be81a",
+          "prefect.deployment.id": "3516c8b9-70d8-4495-aa77-ca0b50ee1a4c"
+        },
+        "parent_task_run_id": null,
+        "state_type": "SCHEDULED",
+        "state_name": "Late",
+        "run_count": 0,
+        "expected_start_time": "2026-12-08T01:22:00Z",
+        "next_scheduled_start_time": "2026-12-08T01:22:00Z",
+        "start_time": null,
+        "end_time": null,
+        "total_run_time": 0.0,
+        "estimated_run_time": 0.0,
+        "estimated_start_time_delta": 410.125118,
+        "auto_scheduled": true,
+        "infrastructure_document_id": null,
+        "infrastructure_pid": null,
+        "created_by": {
+          "id": "c7b89c1a-eeb4-408d-b85b-0fb605c76f55",
+          "type": "SCHEDULE",
+          "display_value": "_InternalCronSchedule"
+        },
+        "work_pool_id": null,
+        "work_pool_name": null,
+        "state": {
+          "id": "06b175bc-ff59-7349-8000-0bdee8b6a873",
+          "type": "SCHEDULED",
+          "name": "Late",
+          "timestamp": "2026-12-08T01:22:23.959312Z",
+          "message": null,
+          "data": null,
+          "state_details": {
+            "flow_run_id": "06b173f2-6383-7e28-8000-152cc3115210",
+            "task_run_id": null,
+            "child_flow_run_id": null,
+            "scheduled_time": "2026-12-08T01:22:00Z",
+            "cache_key": null,
+            "cache_expiration": null,
+            "deferred": null,
+            "untrackable_result": false,
+            "pause_timeout": null,
+            "pause_reschedule": false,
+            "pause_key": null,
+            "run_input_keyset": null,
+            "refresh_cache": null,
+            "retriable": null,
+            "transition_id": null,
+            "task_parameters_id": null,
+            "traceparent": null,
+            "deployment_concurrency_lease_id": null,
+            "failure_code": null
+          }
+        },
+        "job_variables": {}
+      },
+      {
+        "id": "06b173ea-e1e8-7d61-8000-6c4c3fc963cd",
+        "created": "2026-12-07T23:18:06.122796Z",
+        "updated": "2026-12-08T01:20:15.236946Z",
+        "name": "stirring-ocelot",
+        "flow_id": "8fd48415-1921-42c5-847b-3f2ce63be81a",
+        "flow_name": "telco-churn-dataops-pipeline",
+        "flow_version": null,
+        "state_id": "06b175b4-f2c6-79af-8000-0b7abce7939c",
+        "deployment_id": "3516c8b9-70d8-4495-aa77-ca0b50ee1a4c",
+        "deployment_version_id": "06b15b59-b20a-7200-8000-5bde39479d10",
+        "deployment_version_info": {
+          "type": "prefect:simple",
+          "version": "1.0.0"
+        },
+        "deployment_version": "1.0.0",
+        "work_queue_id": null,
+        "work_queue_name": null,
+        "parameters": {},
+        "idempotency_key": "scheduled 3516c8b9-70d8-4495-aa77-ca0b50ee1a4c c7b89c1a-eeb4-408d-b85b-0fb605c76f55 2026-12-08 01:20:00+00:00",
+        "context": {},
+        "empirical_policy": {
+          "max_retries": 0,
+          "retry_delay_seconds": 0.0,
+          "retries": null,
+          "retry_delay": null,
+          "pause_keys": [],
+          "resuming": false,
+          "retry_type": null
+        },
+        "tags": [
+          "auto-scheduled",
+          "assignment-1",
+          "dataops",
+          "telco-churn"
+        ],
+        "labels": {
+          "prefect.flow.id": "8fd48415-1921-42c5-847b-3f2ce63be81a",
+          "prefect.deployment.id": "3516c8b9-70d8-4495-aa77-ca0b50ee1a4c"
+        },
+        "parent_task_run_id": null,
+        "state_type": "SCHEDULED",
+        "state_name": "Late",
+        "run_count": 0,
+        "expected_start_time": "2026-12-08T01:20:00Z",
+        "next_scheduled_start_time": "2026-12-08T01:20:00Z",
+        "start_time": null,
+        "end_time": null,
+        "total_run_time": 0.0,
+        "estimated_run_time": 0.0,
+        "estimated_start_time_delta": 530.125184,
+        "auto_scheduled": true,
+        "infrastructure_document_id": null,
+        "infrastructure_pid": null,
+        "created_by": {
+          "id": "c7b89c1a-eeb4-408d-b85b-0fb605c76f55",
+          "type": "SCHEDULE",
+          "display_value": "_InternalCronSchedule"
+        },
+        "work_pool_id": null,
+        "work_pool_name": null,
+        "state": {
+          "id": "06b175b4-f2c6-79af-8000-0b7abce7939c",
+          "type": "SCHEDULED",
+          "name": "Late",
+          "timestamp": "2026-12-08T01:20:15.173511Z",
+          "message": null,
+          "data": null,
+          "state_details": {
+            "flow_run_id": "06b173ea-e1e8-7d61-8000-6c4c3fc963cd",
+            "task_run_id": null,
+            "child_flow_run_id": null,
+            "scheduled_time": "2026-12-08T01:20:00Z",
+            "cache_key": null,
+            "cache_expiration": null,
+            "deferred": null,
+            "untrackable_result": false,
+            "pause_timeout": null,
+            "pause_reschedule": false,
+            "pause_key": null,
+            "run_input_keyset": null,
+            "refresh_cache": null,
+            "retriable": null,
+            "transition_id": null,
+            "task_parameters_id": null,
+            "traceparent": null,
+            "deployment_concurrency_lease_id": null,
+            "failure_code": null
+          }
+        },
+        "job_variables": {}
+      },
+      {
+        "id": "06b173e3-623c-72e9-8000-166a9d53560e",
+        "created": "2026-12-07T23:16:06.142559Z",
+        "updated": "2026-12-08T01:18:18.050339Z",
+        "name": "arboreal-dove",
+        "flow_id": "8fd48415-1921-42c5-847b-3f2ce63be81a",
+        "flow_name": "telco-churn-dataops-pipeline",
+        "flow_version": null,
+        "state_id": "06b175ad-a04a-7424-8000-4a3573c4653e",
+        "deployment_id": "3516c8b9-70d8-4495-aa77-ca0b50ee1a4c",
+        "deployment_version_id": "06b15b59-b20a-7200-8000-5bde39479d10",
+        "deployment_version_info": {
+          "type": "prefect:simple",
+          "version": "1.0.0"
+        },
+        "deployment_version": "1.0.0",
+        "work_queue_id": null,
+        "work_queue_name": null,
+        "parameters": {},
+        "idempotency_key": "scheduled 3516c8b9-70d8-4495-aa77-ca0b50ee1a4c c7b89c1a-eeb4-408d-b85b-0fb605c76f55 2026-12-08 01:18:00+00:00",
+        "context": {},
+        "empirical_policy": {
+          "max_retries": 0,
+          "retry_delay_seconds": 0.0,
+          "retries": null,
+          "retry_delay": null,
+          "pause_keys": [],
+          "resuming": false,
+          "retry_type": null
+        },
+        "tags": [
+          "auto-scheduled",
+          "assignment-1",
+          "dataops",
+          "telco-churn"
+        ],
+        "labels": {
+          "prefect.flow.id": "8fd48415-1921-42c5-847b-3f2ce63be81a",
+          "prefect.deployment.id": "3516c8b9-70d8-4495-aa77-ca0b50ee1a4c"
+        },
+        "parent_task_run_id": null,
+        "state_type": "SCHEDULED",
+        "state_name": "Late",
+        "run_count": 0,
+        "expected_start_time": "2026-12-08T01:18:00Z",
+        "next_scheduled_start_time": "2026-12-08T01:18:00Z",
+        "start_time": null,
+        "end_time": null,
+        "total_run_time": 0.0,
+        "estimated_run_time": 0.0,
+        "estimated_start_time_delta": 650.125248,
+        "auto_scheduled": true,
+        "infrastructure_document_id": null,
+        "infrastructure_pid": null,
+        "created_by": {
+          "id": "c7b89c1a-eeb4-408d-b85b-0fb605c76f55",
+          "type": "SCHEDULE",
+          "display_value": "_InternalCronSchedule"
+        },
+        "work_pool_id": null,
+        "work_pool_name": null,
+        "state": {
+          "id": "06b175ad-a04a-7424-8000-4a3573c4653e",
+          "type": "SCHEDULED",
+          "name": "Late",
+          "timestamp": "2026-12-08T01:18:18.018156Z",
+          "message": null,
+          "data": null,
+          "state_details": {
+            "flow_run_id": "06b173e3-623c-72e9-8000-166a9d53560e",
+            "task_run_id": null,
+            "child_flow_run_id": null,
+            "scheduled_time": "2026-12-08T01:18:00Z",
+            "cache_key": null,
+            "cache_expiration": null,
+            "deferred": null,
+            "untrackable_result": false,
+            "pause_timeout": null,
+            "pause_reschedule": false,
+            "pause_key": null,
+            "run_input_keyset": null,
+            "refresh_cache": null,
+            "retriable": null,
+            "transition_id": null,
+            "task_parameters_id": null,
+            "traceparent": null,
+            "deployment_concurrency_lease_id": null,
+            "failure_code": null
+          }
+        },
+        "job_variables": {}
+      },
+      {
+        "id": "06b173db-e1cf-7c56-8000-bf9763674ab6",
+        "created": "2026-12-07T23:14:06.116106Z",
+        "updated": "2026-12-08T01:16:22.072703Z",
+        "name": "sophisticated-wildebeest",
+        "flow_id": "8fd48415-1921-42c5-847b-3f2ce63be81a",
+        "flow_name": "telco-churn-dataops-pipeline",
+        "flow_version": null,
+        "state_id": "06b175a6-60ba-73cd-8000-b683bf0aaad7",
+        "deployment_id": "3516c8b9-70d8-4495-aa77-ca0b50ee1a4c",
+        "deployment_version_id": "06b15b59-b20a-7200-8000-5bde39479d10",
+        "deployment_version_info": {
+          "type": "prefect:simple",
+          "version": "1.0.0"
+        },
+        "deployment_version": "1.0.0",
+        "work_queue_id": null,
+        "work_queue_name": null,
+        "parameters": {},
+        "idempotency_key": "scheduled 3516c8b9-70d8-4495-aa77-ca0b50ee1a4c c7b89c1a-eeb4-408d-b85b-0fb605c76f55 2026-12-08 01:16:00+00:00",
+        "context": {},
+        "empirical_policy": {
+          "max_retries": 0,
+          "retry_delay_seconds": 0.0,
+          "retries": null,
+          "retry_delay": null,
+          "pause_keys": [],
+          "resuming": false,
+          "retry_type": null
+        },
+        "tags": [
+          "auto-scheduled",
+          "assignment-1",
+          "dataops",
+          "telco-churn"
+        ],
+        "labels": {
+          "prefect.flow.id": "8fd48415-1921-42c5-847b-3f2ce63be81a",
+          "prefect.deployment.id": "3516c8b9-70d8-4495-aa77-ca0b50ee1a4c"
+        },
+        "parent_task_run_id": null,
+        "state_type": "SCHEDULED",
+        "state_name": "Late",
+        "run_count": 0,
+        "expected_start_time": "2026-12-08T01:16:00Z",
+        "next_scheduled_start_time": "2026-12-08T01:16:00Z",
+        "start_time": null,
+        "end_time": null,
+        "total_run_time": 0.0,
+        "estimated_run_time": 0.0,
+        "estimated_start_time_delta": 770.125288,
+        "auto_scheduled": true,
+        "infrastructure_document_id": null,
+        "infrastructure_pid": null,
+        "created_by": {
+          "id": "c7b89c1a-eeb4-408d-b85b-0fb605c76f55",
+          "type": "SCHEDULE",
+          "display_value": "_InternalCronSchedule"
+        },
+        "work_pool_id": null,
+        "work_pool_name": null,
+        "state": {
+          "id": "06b175a6-60ba-73cd-8000-b683bf0aaad7",
+          "type": "SCHEDULED",
+          "name": "Late",
+          "timestamp": "2026-12-08T01:16:22.045484Z",
+          "message": null,
+          "data": null,
+          "state_details": {
+            "flow_run_id": "06b173db-e1cf-7c56-8000-bf9763674ab6",
+            "task_run_id": null,
+            "child_flow_run_id": null,
+            "scheduled_time": "2026-12-08T01:16:00Z",
+            "cache_key": null,
+            "cache_expiration": null,
+            "deferred": null,
+            "untrackable_result": false,
+            "pause_timeout": null,
+            "pause_reschedule": false,
+            "pause_key": null,
+            "run_input_keyset": null,
+            "refresh_cache": null,
+            "retriable": null,
+            "transition_id": null,
+            "task_parameters_id": null,
+            "traceparent": null,
+            "deployment_concurrency_lease_id": null,
+            "failure_code": null
+          }
+        },
+        "job_variables": {}
+      },
+      {
+        "id": "06b173d4-6265-7aa1-8000-d84cda246c9a",
+        "created": "2026-12-07T23:12:06.153904Z",
+        "updated": "2026-12-08T01:14:17.052712Z",
+        "name": "knowing-warthog",
+        "flow_id": "8fd48415-1921-42c5-847b-3f2ce63be81a",
+        "flow_name": "telco-churn-dataops-pipeline",
+        "flow_version": null,
+        "state_id": "06b1759e-904d-725a-8000-c0d4839deb99",
+        "deployment_id": "3516c8b9-70d8-4495-aa77-ca0b50ee1a4c",
+        "deployment_version_id": "06b15b59-b20a-7200-8000-5bde39479d10",
+        "deployment_version_info": {
+          "type": "prefect:simple",
+          "version": "1.0.0"
+        },
+        "deployment_version": "1.0.0",
+        "work_queue_id": null,
+        "work_queue_name": null,
+        "parameters": {},
+        "idempotency_key": "scheduled 3516c8b9-70d8-4495-aa77-ca0b50ee1a4c c7b89c1a-eeb4-408d-b85b-0fb605c76f55 2026-12-08 01:14:00+00:00",
+        "context": {},
+        "empirical_policy": {
+          "max_retries": 0,
+          "retry_delay_seconds": 0.0,
+          "retries": null,
+          "retry_delay": null,
+          "pause_keys": [],
+          "resuming": false,
+          "retry_type": null
+        },
+        "tags": [
+          "auto-scheduled",
+          "assignment-1",
+          "dataops",
+          "telco-churn"
+        ],
+        "labels": {
+          "prefect.flow.id": "8fd48415-1921-42c5-847b-3f2ce63be81a",
+          "prefect.deployment.id": "3516c8b9-70d8-4495-aa77-ca0b50ee1a4c"
+        },
+        "parent_task_run_id": null,
+        "state_type": "SCHEDULED",
+        "state_name": "Late",
+        "run_count": 0,
+        "expected_start_time": "2026-12-08T01:14:00Z",
+        "next_scheduled_start_time": "2026-12-08T01:14:00Z",
+        "start_time": null,
+        "end_time": null,
+        "total_run_time": 0.0,
+        "estimated_run_time": 0.0,
+        "estimated_start_time_delta": 890.125323,
+        "auto_scheduled": true,
+        "infrastructure_document_id": null,
+        "infrastructure_pid": null,
+        "created_by": {
+          "id": "c7b89c1a-eeb4-408d-b85b-0fb605c76f55",
+          "type": "SCHEDULE",
+          "display_value": "_InternalCronSchedule"
+        },
+        "work_pool_id": null,
+        "work_pool_name": null,
+        "state": {
+          "id": "06b1759e-904d-725a-8000-c0d4839deb99",
+          "type": "SCHEDULED",
+          "name": "Late",
+          "timestamp": "2026-12-08T01:14:17.018864Z",
+          "message": null,
+          "data": null,
+          "state_details": {
+            "flow_run_id": "06b173d4-6265-7aa1-8000-d84cda246c9a",
+            "task_run_id": null,
+            "child_flow_run_id": null,
+            "scheduled_time": "2026-12-08T01:14:00Z",
+            "cache_key": null,
+            "cache_expiration": null,
+            "deferred": null,
+            "untrackable_result": false,
+            "pause_timeout": null,
+            "pause_reschedule": false,
+            "pause_key": null,
+            "run_input_keyset": null,
+            "refresh_cache": null,
+            "retriable": null,
+            "transition_id": null,
+            "task_parameters_id": null,
+            "traceparent": null,
+            "deployment_concurrency_lease_id": null,
+            "failure_code": null
+          }
+        },
+        "job_variables": {}
+      },
+      {
+        "id": "06b173cc-e2b2-71e4-8000-d573e22b04e5",
+        "created": "2026-12-07T23:10:06.171212Z",
+        "updated": "2026-12-08T01:12:25.103623Z",
+        "name": "pastel-dragon",
+        "flow_id": "8fd48415-1921-42c5-847b-3f2ce63be81a",
+        "flow_name": "telco-churn-dataops-pipeline",
+        "flow_version": null,
+        "state_id": "06b17597-911d-7968-8000-4816f2ddc055",
+        "deployment_id": "3516c8b9-70d8-4495-aa77-ca0b50ee1a4c",
+        "deployment_version_id": "06b15b59-b20a-7200-8000-5bde39479d10",
+        "deployment_version_info": {
+          "type": "prefect:simple",
+          "version": "1.0.0"
+        },
+        "deployment_version": "1.0.0",
+        "work_queue_id": null,
+        "work_queue_name": null,
+        "parameters": {},
+        "idempotency_key": "scheduled 3516c8b9-70d8-4495-aa77-ca0b50ee1a4c c7b89c1a-eeb4-408d-b85b-0fb605c76f55 2026-12-08 01:12:00+00:00",
+        "context": {},
+        "empirical_policy": {
+          "max_retries": 0,
+          "retry_delay_seconds": 0.0,
+          "retries": null,
+          "retry_delay": null,
+          "pause_keys": [],
+          "resuming": false,
+          "retry_type": null
+        },
+        "tags": [
+          "auto-scheduled",
+          "assignment-1",
+          "dataops",
+          "telco-churn"
+        ],
+        "labels": {
+          "prefect.flow.id": "8fd48415-1921-42c5-847b-3f2ce63be81a",
+          "prefect.deployment.id": "3516c8b9-70d8-4495-aa77-ca0b50ee1a4c"
+        },
+        "parent_task_run_id": null,
+        "state_type": "SCHEDULED",
+        "state_name": "Late",
+        "run_count": 0,
+        "expected_start_time": "2026-12-08T01:12:00Z",
+        "next_scheduled_start_time": "2026-12-08T01:12:00Z",
+        "start_time": null,
+        "end_time": null,
+        "total_run_time": 0.0,
+        "estimated_run_time": 0.0,
+        "estimated_start_time_delta": 1010.125376,
+        "auto_scheduled": true,
+        "infrastructure_document_id": null,
+        "infrastructure_pid": null,
+        "created_by": {
+          "id": "c7b89c1a-eeb4-408d-b85b-0fb605c76f55",
+          "type": "SCHEDULE",
+          "display_value": "_InternalCronSchedule"
+        },
+        "work_pool_id": null,
+        "work_pool_name": null,
+        "state": {
+          "id": "06b17597-911d-7968-8000-4816f2ddc055",
+          "type": "SCHEDULED",
+          "name": "Late",
+          "timestamp": "2026-12-08T01:12:25.069754Z",
+          "message": null,
+          "data": null,
+          "state_details": {
+            "flow_run_id": "06b173cc-e2b2-71e4-8000-d573e22b04e5",
+            "task_run_id": null,
+            "child_flow_run_id": null,
+            "scheduled_time": "2026-12-08T01:12:00Z",
+            "cache_key": null,
+            "cache_expiration": null,
+            "deferred": null,
+            "untrackable_result": false,
+            "pause_timeout": null,
+            "pause_reschedule": false,
+            "pause_key": null,
+            "run_input_keyset": null,
+            "refresh_cache": null,
+            "retriable": null,
+            "transition_id": null,
+            "task_parameters_id": null,
+            "traceparent": null,
+            "deployment_concurrency_lease_id": null,
+            "failure_code": null
+          }
+        },
+        "job_variables": {}
+      },
+      {
+        "id": "06b173c5-6172-7006-8000-a7c39d4fc698",
+        "created": "2026-12-07T23:08:06.093295Z",
+        "updated": "2026-12-08T01:10:25.052496Z",
+        "name": "beryl-pigeon",
+        "flow_id": "8fd48415-1921-42c5-847b-3f2ce63be81a",
+        "flow_name": "telco-churn-dataops-pipeline",
+        "flow_version": null,
+        "state_id": "06b17590-1057-7038-8000-933ccfad4e8f",
+        "deployment_id": "3516c8b9-70d8-4495-aa77-ca0b50ee1a4c",
+        "deployment_version_id": "06b15b59-b20a-7200-8000-5bde39479d10",
+        "deployment_version_info": {
+          "type": "prefect:simple",
+          "version": "1.0.0"
+        },
+        "deployment_version": "1.0.0",
+        "work_queue_id": null,
+        "work_queue_name": null,
+        "parameters": {},
+        "idempotency_key": "scheduled 3516c8b9-70d8-4495-aa77-ca0b50ee1a4c c7b89c1a-eeb4-408d-b85b-0fb605c76f55 2026-12-08 01:10:00+00:00",
+        "context": {},
+        "empirical_policy": {
+          "max_retries": 0,
+          "retry_delay_seconds": 0.0,
+          "retries": null,
+          "retry_delay": null,
+          "pause_keys": [],
+          "resuming": false,
+          "retry_type": null
+        },
+        "tags": [
+          "auto-scheduled",
+          "assignment-1",
+          "dataops",
+          "telco-churn"
+        ],
+        "labels": {
+          "prefect.flow.id": "8fd48415-1921-42c5-847b-3f2ce63be81a",
+          "prefect.deployment.id": "3516c8b9-70d8-4495-aa77-ca0b50ee1a4c"
+        },
+        "parent_task_run_id": null,
+        "state_type": "SCHEDULED",
+        "state_name": "Late",
+        "run_count": 0,
+        "expected_start_time": "2026-12-08T01:10:00Z",
+        "next_scheduled_start_time": "2026-12-08T01:10:00Z",
+        "start_time": null,
+        "end_time": null,
+        "total_run_time": 0.0,
+        "estimated_run_time": 0.0,
+        "estimated_start_time_delta": 1130.125428,
+        "auto_scheduled": true,
+        "infrastructure_document_id": null,
+        "infrastructure_pid": null,
+        "created_by": {
+          "id": "c7b89c1a-eeb4-408d-b85b-0fb605c76f55",
+          "type": "SCHEDULE",
+          "display_value": "_InternalCronSchedule"
+        },
+        "work_pool_id": null,
+        "work_pool_name": null,
+        "state": {
+          "id": "06b17590-1057-7038-8000-933ccfad4e8f",
+          "type": "SCHEDULED",
+          "name": "Late",
+          "timestamp": "2026-12-08T01:10:25.021280Z",
+          "message": null,
+          "data": null,
+          "state_details": {
+            "flow_run_id": "06b173c5-6172-7006-8000-a7c39d4fc698",
+            "task_run_id": null,
+            "child_flow_run_id": null,
+            "scheduled_time": "2026-12-08T01:10:00Z",
+            "cache_key": null,
+            "cache_expiration": null,
+            "deferred": null,
+            "untrackable_result": false,
+            "pause_timeout": null,
+            "pause_reschedule": false,
+            "pause_key": null,
+            "run_input_keyset": null,
+            "refresh_cache": null,
+            "retriable": null,
+            "transition_id": null,
+            "task_parameters_id": null,
+            "traceparent": null,
+            "deployment_concurrency_lease_id": null,
+            "failure_code": null
+          }
+        },
+        "job_variables": {}
+      },
+      {
+        "id": "06b173bd-e1c0-76e6-8000-52ccf6d1ae90",
+        "created": "2026-12-07T23:06:06.114668Z",
+        "updated": "2026-12-08T01:08:18.030131Z",
+        "name": "accurate-mammoth",
+        "flow_id": "8fd48415-1921-42c5-847b-3f2ce63be81a",
+        "flow_name": "telco-churn-dataops-pipeline",
+        "flow_version": null,
+        "state_id": "06b17588-1ff2-7794-8000-fd5c6926cb98",
+        "deployment_id": "3516c8b9-70d8-4495-aa77-ca0b50ee1a4c",
+        "deployment_version_id": "06b15b59-b20a-7200-8000-5bde39479d10",
+        "deployment_version_info": {
+          "type": "prefect:simple",
+          "version": "1.0.0"
+        },
+        "deployment_version": "1.0.0",
+        "work_queue_id": null,
+        "work_queue_name": null,
+        "parameters": {},
+        "idempotency_key": "scheduled 3516c8b9-70d8-4495-aa77-ca0b50ee1a4c c7b89c1a-eeb4-408d-b85b-0fb605c76f55 2026-12-08 01:08:00+00:00",
+        "context": {},
+        "empirical_policy": {
+          "max_retries": 0,
+          "retry_delay_seconds": 0.0,
+          "retries": null,
+          "retry_delay": null,
+          "pause_keys": [],
+          "resuming": false,
+          "retry_type": null
+        },
+        "tags": [
+          "auto-scheduled",
+          "assignment-1",
+          "dataops",
+          "telco-churn"
+        ],
+        "labels": {
+          "prefect.flow.id": "8fd48415-1921-42c5-847b-3f2ce63be81a",
+          "prefect.deployment.id": "3516c8b9-70d8-4495-aa77-ca0b50ee1a4c"
+        },
+        "parent_task_run_id": null,
+        "state_type": "SCHEDULED",
+        "state_name": "Late",
+        "run_count": 0,
+        "expected_start_time": "2026-12-08T01:08:00Z",
+        "next_scheduled_start_time": "2026-12-08T01:08:00Z",
+        "start_time": null,
+        "end_time": null,
+        "total_run_time": 0.0,
+        "estimated_run_time": 0.0,
+        "estimated_start_time_delta": 1250.125471,
+        "auto_scheduled": true,
+        "infrastructure_document_id": null,
+        "infrastructure_pid": null,
+        "created_by": {
+          "id": "c7b89c1a-eeb4-408d-b85b-0fb605c76f55",
+          "type": "SCHEDULE",
+          "display_value": "_InternalCronSchedule"
+        },
+        "work_pool_id": null,
+        "work_pool_name": null,
+        "state": {
+          "id": "06b17588-1ff2-7794-8000-fd5c6926cb98",
+          "type": "SCHEDULED",
+          "name": "Late",
+          "timestamp": "2026-12-08T01:08:17.996719Z",
+          "message": null,
+          "data": null,
+          "state_details": {
+            "flow_run_id": "06b173bd-e1c0-76e6-8000-52ccf6d1ae90",
+            "task_run_id": null,
+            "child_flow_run_id": null,
+            "scheduled_time": "2026-12-08T01:08:00Z",
+            "cache_key": null,
+            "cache_expiration": null,
+            "deferred": null,
+            "untrackable_result": false,
+            "pause_timeout": null,
+            "pause_reschedule": false,
+            "pause_key": null,
+            "run_input_keyset": null,
+            "refresh_cache": null,
+            "retriable": null,
+            "transition_id": null,
+            "task_parameters_id": null,
+            "traceparent": null,
+            "deployment_concurrency_lease_id": null,
+            "failure_code": null
+          }
+        },
+        "job_variables": {}
+      },
+      {
+        "id": "06b173b6-6181-7e7e-8000-939a2afb013a",
+        "created": "2026-12-07T23:04:06.097026Z",
+        "updated": "2026-12-08T01:06:19.147798Z",
+        "name": "athletic-swine",
+        "flow_id": "8fd48415-1921-42c5-847b-3f2ce63be81a",
+        "flow_name": "telco-churn-dataops-pipeline",
+        "flow_version": null,
+        "state_id": "06b17580-b1e8-75b8-8000-ca8e1de112f5",
+        "deployment_id": "3516c8b9-70d8-4495-aa77-ca0b50ee1a4c",
+        "deployment_version_id": "06b15b59-b20a-7200-8000-5bde39479d10",
+        "deployment_version_info": {
+          "type": "prefect:simple",
+          "version": "1.0.0"
+        },
+        "deployment_version": "1.0.0",
+        "work_queue_id": null,
+        "work_queue_name": null,
+        "parameters": {},
+        "idempotency_key": "scheduled 3516c8b9-70d8-4495-aa77-ca0b50ee1a4c c7b89c1a-eeb4-408d-b85b-0fb605c76f55 2026-12-08 01:06:00+00:00",
+        "context": {},
+        "empirical_policy": {
+          "max_retries": 0,
+          "retry_delay_seconds": 0.0,
+          "retries": null,
+          "retry_delay": null,
+          "pause_keys": [],
+          "resuming": false,
+          "retry_type": null
+        },
+        "tags": [
+          "auto-scheduled",
+          "assignment-1",
+          "dataops",
+          "telco-churn"
+        ],
+        "labels": {
+          "prefect.flow.id": "8fd48415-1921-42c5-847b-3f2ce63be81a",
+          "prefect.deployment.id": "3516c8b9-70d8-4495-aa77-ca0b50ee1a4c"
+        },
+        "parent_task_run_id": null,
+        "state_type": "SCHEDULED",
+        "state_name": "Late",
+        "run_count": 0,
+        "expected_start_time": "2026-12-08T01:06:00Z",
+        "next_scheduled_start_time": "2026-12-08T01:06:00Z",
+        "start_time": null,
+        "end_time": null,
+        "total_run_time": 0.0,
+        "estimated_run_time": 0.0,
+        "estimated_start_time_delta": 1370.125506,
+        "auto_scheduled": true,
+        "infrastructure_document_id": null,
+        "infrastructure_pid": null,
+        "created_by": {
+          "id": "c7b89c1a-eeb4-408d-b85b-0fb605c76f55",
+          "type": "SCHEDULE",
+          "display_value": "_InternalCronSchedule"
+        },
+        "work_pool_id": null,
+        "work_pool_name": null,
+        "state": {
+          "id": "06b17580-b1e8-75b8-8000-ca8e1de112f5",
+          "type": "SCHEDULED",
+          "name": "Late",
+          "timestamp": "2026-12-08T01:06:19.119249Z",
+          "message": null,
+          "data": null,
+          "state_details": {
+            "flow_run_id": "06b173b6-6181-7e7e-8000-939a2afb013a",
+            "task_run_id": null,
+            "child_flow_run_id": null,
+            "scheduled_time": "2026-12-08T01:06:00Z",
+            "cache_key": null,
+            "cache_expiration": null,
+            "deferred": null,
+            "untrackable_result": false,
+            "pause_timeout": null,
+            "pause_reschedule": false,
+            "pause_key": null,
+            "run_input_keyset": null,
+            "refresh_cache": null,
+            "retriable": null,
+            "transition_id": null,
+            "task_parameters_id": null,
+            "traceparent": null,
+            "deployment_concurrency_lease_id": null,
+            "failure_code": null
+          }
+        },
+        "job_variables": {}
+      },
+      {
+        "id": "06b173ae-e377-7efc-8000-1cbacc9b4ef6",
+        "created": "2026-12-07T23:02:06.220011Z",
+        "updated": "2026-12-08T01:04:23.052259Z",
+        "name": "robust-dugong",
+        "flow_id": "8fd48415-1921-42c5-847b-3f2ce63be81a",
+        "flow_name": "telco-churn-dataops-pipeline",
+        "flow_version": null,
+        "state_id": "06b17579-7047-76b7-8000-d66bea5ef390",
+        "deployment_id": "3516c8b9-70d8-4495-aa77-ca0b50ee1a4c",
+        "deployment_version_id": "06b15b59-b20a-7200-8000-5bde39479d10",
+        "deployment_version_info": {
+          "type": "prefect:simple",
+          "version": "1.0.0"
+        },
+        "deployment_version": "1.0.0",
+        "work_queue_id": null,
+        "work_queue_name": null,
+        "parameters": {},
+        "idempotency_key": "scheduled 3516c8b9-70d8-4495-aa77-ca0b50ee1a4c c7b89c1a-eeb4-408d-b85b-0fb605c76f55 2026-12-08 01:04:00+00:00",
+        "context": {},
+        "empirical_policy": {
+          "max_retries": 0,
+          "retry_delay_seconds": 0.0,
+          "retries": null,
+          "retry_delay": null,
+          "pause_keys": [],
+          "resuming": false,
+          "retry_type": null
+        },
+        "tags": [
+          "auto-scheduled",
+          "assignment-1",
+          "dataops",
+          "telco-churn"
+        ],
+        "labels": {
+          "prefect.flow.id": "8fd48415-1921-42c5-847b-3f2ce63be81a",
+          "prefect.deployment.id": "3516c8b9-70d8-4495-aa77-ca0b50ee1a4c"
+        },
+        "parent_task_run_id": null,
+        "state_type": "SCHEDULED",
+        "state_name": "Late",
+        "run_count": 0,
+        "expected_start_time": "2026-12-08T01:04:00Z",
+        "next_scheduled_start_time": "2026-12-08T01:04:00Z",
+        "start_time": null,
+        "end_time": null,
+        "total_run_time": 0.0,
+        "estimated_run_time": 0.0,
+        "estimated_start_time_delta": 1490.12554,
+        "auto_scheduled": true,
+        "infrastructure_document_id": null,
+        "infrastructure_pid": null,
+        "created_by": {
+          "id": "c7b89c1a-eeb4-408d-b85b-0fb605c76f55",
+          "type": "SCHEDULE",
+          "display_value": "_InternalCronSchedule"
+        },
+        "work_pool_id": null,
+        "work_pool_name": null,
+        "state": {
+          "id": "06b17579-7047-76b7-8000-d66bea5ef390",
+          "type": "SCHEDULED",
+          "name": "Late",
+          "timestamp": "2026-12-08T01:04:23.017460Z",
+          "message": null,
+          "data": null,
+          "state_details": {
+            "flow_run_id": "06b173ae-e377-7efc-8000-1cbacc9b4ef6",
+            "task_run_id": null,
+            "child_flow_run_id": null,
+            "scheduled_time": "2026-12-08T01:04:00Z",
+            "cache_key": null,
+            "cache_expiration": null,
+            "deferred": null,
+            "untrackable_result": false,
+            "pause_timeout": null,
+            "pause_reschedule": false,
+            "pause_key": null,
+            "run_input_keyset": null,
+            "refresh_cache": null,
+            "retriable": null,
+            "transition_id": null,
+            "task_parameters_id": null,
+            "traceparent": null,
+            "deployment_concurrency_lease_id": null,
+            "failure_code": null
+          }
+        },
+        "job_variables": {}
+      },
+      {
+        "id": "06b173a7-6b62-74e6-8000-85ee07731ac4",
+        "created": "2026-12-07T23:00:06.714505Z",
+        "updated": "2026-12-08T01:02:16.976742Z",
+        "name": "sensible-civet",
+        "flow_id": "8fd48415-1921-42c5-847b-3f2ce63be81a",
+        "flow_name": "telco-churn-dataops-pipeline",
+        "flow_version": null,
+        "state_id": "06b17571-8f19-7da0-8000-aa8ef52a0150",
+        "deployment_id": "3516c8b9-70d8-4495-aa77-ca0b50ee1a4c",
+        "deployment_version_id": "06b15b59-b20a-7200-8000-5bde39479d10",
+        "deployment_version_info": {
+          "type": "prefect:simple",
+          "version": "1.0.0"
+        },
+        "deployment_version": "1.0.0",
+        "work_queue_id": null,
+        "work_queue_name": null,
+        "parameters": {},
+        "idempotency_key": "scheduled 3516c8b9-70d8-4495-aa77-ca0b50ee1a4c c7b89c1a-eeb4-408d-b85b-0fb605c76f55 2026-12-08 01:02:00+00:00",
+        "context": {},
+        "empirical_policy": {
+          "max_retries": 0,
+          "retry_delay_seconds": 0.0,
+          "retries": null,
+          "retry_delay": null,
+          "pause_keys": [],
+          "resuming": false,
+          "retry_type": null
+        },
+        "tags": [
+          "auto-scheduled",
+          "assignment-1",
+          "dataops",
+          "telco-churn"
+        ],
+        "labels": {
+          "prefect.flow.id": "8fd48415-1921-42c5-847b-3f2ce63be81a",
+          "prefect.deployment.id": "3516c8b9-70d8-4495-aa77-ca0b50ee1a4c"
+        },
+        "parent_task_run_id": null,
+        "state_type": "SCHEDULED",
+        "state_name": "Late",
+        "run_count": 0,
+        "expected_start_time": "2026-12-08T01:02:00Z",
+        "next_scheduled_start_time": "2026-12-08T01:02:00Z",
+        "start_time": null,
+        "end_time": null,
+        "total_run_time": 0.0,
+        "estimated_run_time": 0.0,
+        "estimated_start_time_delta": 1610.125573,
+        "auto_scheduled": true,
+        "infrastructure_document_id": null,
+        "infrastructure_pid": null,
+        "created_by": {
+          "id": "c7b89c1a-eeb4-408d-b85b-0fb605c76f55",
+          "type": "SCHEDULE",
+          "display_value": "_InternalCronSchedule"
+        },
+        "work_pool_id": null,
+        "work_pool_name": null,
+        "state": {
+          "id": "06b17571-8f19-7da0-8000-aa8ef52a0150",
+          "type": "SCHEDULED",
+          "name": "Late",
+          "timestamp": "2026-12-08T01:02:16.943831Z",
+          "message": null,
+          "data": null,
+          "state_details": {
+            "flow_run_id": "06b173a7-6b62-74e6-8000-85ee07731ac4",
+            "task_run_id": null,
+            "child_flow_run_id": null,
+            "scheduled_time": "2026-12-08T01:02:00Z",
+            "cache_key": null,
+            "cache_expiration": null,
+            "deferred": null,
+            "untrackable_result": false,
+            "pause_timeout": null,
+            "pause_reschedule": false,
+            "pause_key": null,
+            "run_input_keyset": null,
+            "refresh_cache": null,
+            "retriable": null,
+            "transition_id": null,
+            "task_parameters_id": null,
+            "traceparent": null,
+            "deployment_concurrency_lease_id": null,
+            "failure_code": null
+          }
+        },
+        "job_variables": {}
+      },
+      {
+        "id": "06b1739f-e1fa-71b3-8000-3df6488c50fc",
+        "created": "2026-12-07T22:58:06.127444Z",
+        "updated": "2026-12-08T01:00:16.377290Z",
+        "name": "uppish-dragon",
+        "flow_id": "8fd48415-1921-42c5-847b-3f2ce63be81a",
+        "flow_name": "telco-churn-dataops-pipeline",
+        "flow_version": null,
+        "state_id": "06b1756a-0336-7c13-8000-9daacdfb1707",
+        "deployment_id": "3516c8b9-70d8-4495-aa77-ca0b50ee1a4c",
+        "deployment_version_id": "06b15b59-b20a-7200-8000-5bde39479d10",
+        "deployment_version_info": {
+          "type": "prefect:simple",
+          "version": "1.0.0"
+        },
+        "deployment_version": "1.0.0",
+        "work_queue_id": null,
+        "work_queue_name": null,
+        "parameters": {},
+        "idempotency_key": "scheduled 3516c8b9-70d8-4495-aa77-ca0b50ee1a4c c7b89c1a-eeb4-408d-b85b-0fb605c76f55 2026-12-08 01:00:00+00:00",
+        "context": {},
+        "empirical_policy": {
+          "max_retries": 0,
+          "retry_delay_seconds": 0.0,
+          "retries": null,
+          "retry_delay": null,
+          "pause_keys": [],
+          "resuming": false,
+          "retry_type": null
+        },
+        "tags": [
+          "auto-scheduled",
+          "assignment-1",
+          "dataops",
+          "telco-churn"
+        ],
+        "labels": {
+          "prefect.flow.id": "8fd48415-1921-42c5-847b-3f2ce63be81a",
+          "prefect.deployment.id": "3516c8b9-70d8-4495-aa77-ca0b50ee1a4c"
+        },
+        "parent_task_run_id": null,
+        "state_type": "SCHEDULED",
+        "state_name": "Late",
+        "run_count": 0,
+        "expected_start_time": "2026-12-08T01:00:00Z",
+        "next_scheduled_start_time": "2026-12-08T01:00:00Z",
+        "start_time": null,
+        "end_time": null,
+        "total_run_time": 0.0,
+        "estimated_run_time": 0.0,
+        "estimated_start_time_delta": 1730.125605,
+        "auto_scheduled": true,
+        "infrastructure_document_id": null,
+        "infrastructure_pid": null,
+        "created_by": {
+          "id": "c7b89c1a-eeb4-408d-b85b-0fb605c76f55",
+          "type": "SCHEDULE",
+          "display_value": "_InternalCronSchedule"
+        },
+        "work_pool_id": null,
+        "work_pool_name": null,
+        "state": {
+          "id": "06b1756a-0336-7c13-8000-9daacdfb1707",
+          "type": "SCHEDULED",
+          "name": "Late",
+          "timestamp": "2026-12-08T01:00:16.200920Z",
+          "message": null,
+          "data": null,
+          "state_details": {
+            "flow_run_id": "06b1739f-e1fa-71b3-8000-3df6488c50fc",
+            "task_run_id": null,
+            "child_flow_run_id": null,
+            "scheduled_time": "2026-12-08T01:00:00Z",
+            "cache_key": null,
+            "cache_expiration": null,
+            "deferred": null,
+            "untrackable_result": false,
+            "pause_timeout": null,
+            "pause_reschedule": false,
+            "pause_key": null,
+            "run_input_keyset": null,
+            "refresh_cache": null,
+            "retriable": null,
+            "transition_id": null,
+            "task_parameters_id": null,
+            "traceparent": null,
+            "deployment_concurrency_lease_id": null,
+            "failure_code": null
+          }
+        },
+        "job_variables": {}
+      }
+    ]
+  },
+  {
+    "name": "Read upcoming scheduled runs",
+    "method": "POST",
+    "url": "https://api.prefect.cloud/api/accounts/12b78a30-b0a6-4170-b1c2-54972e90a911/workspaces/5ac4202d-9f75-45b3-a060-fad6ad29027b/flow_runs/filter",
+    "request_body": {
+      "flow_runs": {
+        "deployment_id": {
+          "any_": [
+            "3516c8b9-70d8-4495-aa77-ca0b50ee1a4c"
+          ]
+        },
+        "expected_start_time": {
+          "after_": "2026-12-08T01:28:49.666375Z"
+        }
+      },
+      "sort": "EXPECTED_START_TIME_ASC",
+      "limit": 5
+    },
+    "expected_status": "200",
+    "status": 200,
+    "passed": true,
+    "elapsed_ms": 358.8,
+    "response": [
+      {
+        "id": "06b175d1-50d5-7c4d-8000-5c179a41261b",
+        "created": "2026-12-08T01:27:49.116982Z",
+        "updated": "2026-12-08T01:27:49.116983Z",
+        "name": "natural-sheep",
+        "flow_id": "8fd48415-1921-42c5-847b-3f2ce63be81a",
+        "flow_name": "telco-churn-dataops-pipeline",
+        "flow_version": null,
+        "state_id": "06b175d1-50d5-7cd6-8000-c9549c620517",
+        "deployment_id": "3516c8b9-70d8-4495-aa77-ca0b50ee1a4c",
+        "deployment_version_id": "06b175d1-4a5d-7081-8000-9a06feb28029",
+        "deployment_version_info": {
+          "type": "prefect:simple",
+          "version": "1.0.0"
+        },
+        "deployment_version": "1.0.0",
+        "work_queue_id": null,
+        "work_queue_name": null,
+        "parameters": {},
+        "idempotency_key": "scheduled 3516c8b9-70d8-4495-aa77-ca0b50ee1a4c acc80c2b-bd39-47bf-9667-9aef41d399cd 2026-12-08 01:30:00+00:00",
+        "context": {},
+        "empirical_policy": {
+          "max_retries": 0,
+          "retry_delay_seconds": 0.0,
+          "retries": null,
+          "retry_delay": null,
+          "pause_keys": [],
+          "resuming": false,
+          "retry_type": null
+        },
+        "tags": [
+          "auto-scheduled",
+          "assignment-1",
+          "dataops",
+          "telco-churn"
+        ],
+        "labels": {
+          "prefect.flow.id": "8fd48415-1921-42c5-847b-3f2ce63be81a",
+          "prefect.deployment.id": "3516c8b9-70d8-4495-aa77-ca0b50ee1a4c"
+        },
+        "parent_task_run_id": null,
+        "state_type": "SCHEDULED",
+        "state_name": "Scheduled",
+        "run_count": 0,
+        "expected_start_time": "2026-12-08T01:30:00Z",
+        "next_scheduled_start_time": "2026-12-08T01:30:00Z",
+        "start_time": null,
+        "end_time": null,
+        "total_run_time": 0.0,
+        "estimated_run_time": 0.0,
+        "estimated_start_time_delta": 0.0,
+        "auto_scheduled": true,
+        "infrastructure_document_id": null,
+        "infrastructure_pid": null,
+        "created_by": {
+          "id": "acc80c2b-bd39-47bf-9667-9aef41d399cd",
+          "type": "SCHEDULE",
+          "display_value": "_InternalCronSchedule"
+        },
+        "work_pool_id": null,
+        "work_pool_name": null,
+        "state": {
+          "id": "06b175d1-50d5-7cd6-8000-c9549c620517",
+          "type": "SCHEDULED",
+          "name": "Scheduled",
+          "timestamp": "2026-12-08T01:27:49.052217Z",
+          "message": "Flow run scheduled",
+          "data": null,
+          "state_details": {
+            "flow_run_id": null,
+            "task_run_id": null,
+            "child_flow_run_id": null,
+            "scheduled_time": "2026-12-08T01:30:00Z",
+            "cache_key": null,
+            "cache_expiration": null,
+            "deferred": null,
+            "untrackable_result": false,
+            "pause_timeout": null,
+            "pause_reschedule": false,
+            "pause_key": null,
+            "run_input_keyset": null,
+            "refresh_cache": null,
+            "retriable": null,
+            "transition_id": null,
+            "task_parameters_id": null,
+            "traceparent": null,
+            "deployment_concurrency_lease_id": null,
+            "failure_code": null
+          }
+        },
+        "job_variables": {}
+      },
+      {
+        "id": "06b175d1-50d6-703f-8000-1a28f9f02617",
+        "created": "2026-12-08T01:27:49.116995Z",
+        "updated": "2026-12-08T01:27:49.116996Z",
+        "name": "imperial-echidna",
+        "flow_id": "8fd48415-1921-42c5-847b-3f2ce63be81a",
+        "flow_name": "telco-churn-dataops-pipeline",
+        "flow_version": null,
+        "state_id": "06b175d1-50d6-7092-8000-d660bf6bc516",
+        "deployment_id": "3516c8b9-70d8-4495-aa77-ca0b50ee1a4c",
+        "deployment_version_id": "06b175d1-4a5d-7081-8000-9a06feb28029",
+        "deployment_version_info": {
+          "type": "prefect:simple",
+          "version": "1.0.0"
+        },
+        "deployment_version": "1.0.0",
+        "work_queue_id": null,
+        "work_queue_name": null,
+        "parameters": {},
+        "idempotency_key": "scheduled 3516c8b9-70d8-4495-aa77-ca0b50ee1a4c acc80c2b-bd39-47bf-9667-9aef41d399cd 2026-12-08 01:32:00+00:00",
+        "context": {},
+        "empirical_policy": {
+          "max_retries": 0,
+          "retry_delay_seconds": 0.0,
+          "retries": null,
+          "retry_delay": null,
+          "pause_keys": [],
+          "resuming": false,
+          "retry_type": null
+        },
+        "tags": [
+          "auto-scheduled",
+          "assignment-1",
+          "dataops",
+          "telco-churn"
+        ],
+        "labels": {
+          "prefect.flow.id": "8fd48415-1921-42c5-847b-3f2ce63be81a",
+          "prefect.deployment.id": "3516c8b9-70d8-4495-aa77-ca0b50ee1a4c"
+        },
+        "parent_task_run_id": null,
+        "state_type": "SCHEDULED",
+        "state_name": "Scheduled",
+        "run_count": 0,
+        "expected_start_time": "2026-12-08T01:32:00Z",
+        "next_scheduled_start_time": "2026-12-08T01:32:00Z",
+        "start_time": null,
+        "end_time": null,
+        "total_run_time": 0.0,
+        "estimated_run_time": 0.0,
+        "estimated_start_time_delta": 0.0,
+        "auto_scheduled": true,
+        "infrastructure_document_id": null,
+        "infrastructure_pid": null,
+        "created_by": {
+          "id": "acc80c2b-bd39-47bf-9667-9aef41d399cd",
+          "type": "SCHEDULE",
+          "display_value": "_InternalCronSchedule"
+        },
+        "work_pool_id": null,
+        "work_pool_name": null,
+        "state": {
+          "id": "06b175d1-50d6-7092-8000-d660bf6bc516",
+          "type": "SCHEDULED",
+          "name": "Scheduled",
+          "timestamp": "2026-12-08T01:27:49.052276Z",
+          "message": "Flow run scheduled",
+          "data": null,
+          "state_details": {
+            "flow_run_id": null,
+            "task_run_id": null,
+            "child_flow_run_id": null,
+            "scheduled_time": "2026-12-08T01:32:00Z",
+            "cache_key": null,
+            "cache_expiration": null,
+            "deferred": null,
+            "untrackable_result": false,
+            "pause_timeout": null,
+            "pause_reschedule": false,
+            "pause_key": null,
+            "run_input_keyset": null,
+            "refresh_cache": null,
+            "retriable": null,
+            "transition_id": null,
+            "task_parameters_id": null,
+            "traceparent": null,
+            "deployment_concurrency_lease_id": null,
+            "failure_code": null
+          }
+        },
+        "job_variables": {}
+      },
+      {
+        "id": "06b175d1-50d6-73c1-8000-f51672e7f165",
+        "created": "2026-12-08T01:27:49.117006Z",
+        "updated": "2026-12-08T01:27:49.117007Z",
+        "name": "vague-crocodile",
+        "flow_id": "8fd48415-1921-42c5-847b-3f2ce63be81a",
+        "flow_name": "telco-churn-dataops-pipeline",
+        "flow_version": null,
+        "state_id": "06b175d1-50d6-740f-8000-3c38d6621f18",
+        "deployment_id": "3516c8b9-70d8-4495-aa77-ca0b50ee1a4c",
+        "deployment_version_id": "06b175d1-4a5d-7081-8000-9a06feb28029",
+        "deployment_version_info": {
+          "type": "prefect:simple",
+          "version": "1.0.0"
+        },
+        "deployment_version": "1.0.0",
+        "work_queue_id": null,
+        "work_queue_name": null,
+        "parameters": {},
+        "idempotency_key": "scheduled 3516c8b9-70d8-4495-aa77-ca0b50ee1a4c acc80c2b-bd39-47bf-9667-9aef41d399cd 2026-12-08 01:34:00+00:00",
+        "context": {},
+        "empirical_policy": {
+          "max_retries": 0,
+          "retry_delay_seconds": 0.0,
+          "retries": null,
+          "retry_delay": null,
+          "pause_keys": [],
+          "resuming": false,
+          "retry_type": null
+        },
+        "tags": [
+          "auto-scheduled",
+          "assignment-1",
+          "dataops",
+          "telco-churn"
+        ],
+        "labels": {
+          "prefect.flow.id": "8fd48415-1921-42c5-847b-3f2ce63be81a",
+          "prefect.deployment.id": "3516c8b9-70d8-4495-aa77-ca0b50ee1a4c"
+        },
+        "parent_task_run_id": null,
+        "state_type": "SCHEDULED",
+        "state_name": "Scheduled",
+        "run_count": 0,
+        "expected_start_time": "2026-12-08T01:34:00Z",
+        "next_scheduled_start_time": "2026-12-08T01:34:00Z",
+        "start_time": null,
+        "end_time": null,
+        "total_run_time": 0.0,
+        "estimated_run_time": 0.0,
+        "estimated_start_time_delta": 0.0,
+        "auto_scheduled": true,
+        "infrastructure_document_id": null,
+        "infrastructure_pid": null,
+        "created_by": {
+          "id": "acc80c2b-bd39-47bf-9667-9aef41d399cd",
+          "type": "SCHEDULE",
+          "display_value": "_InternalCronSchedule"
+        },
+        "work_pool_id": null,
+        "work_pool_name": null,
+        "state": {
+          "id": "06b175d1-50d6-740f-8000-3c38d6621f18",
+          "type": "SCHEDULED",
+          "name": "Scheduled",
+          "timestamp": "2026-12-08T01:27:49.052322Z",
+          "message": "Flow run scheduled",
+          "data": null,
+          "state_details": {
+            "flow_run_id": null,
+            "task_run_id": null,
+            "child_flow_run_id": null,
+            "scheduled_time": "2026-12-08T01:34:00Z",
+            "cache_key": null,
+            "cache_expiration": null,
+            "deferred": null,
+            "untrackable_result": false,
+            "pause_timeout": null,
+            "pause_reschedule": false,
+            "pause_key": null,
+            "run_input_keyset": null,
+            "refresh_cache": null,
+            "retriable": null,
+            "transition_id": null,
+            "task_parameters_id": null,
+            "traceparent": null,
+            "deployment_concurrency_lease_id": null,
+            "failure_code": null
+          }
+        },
+        "job_variables": {}
+      },
+      {
+        "id": "06b175d1-50d6-7660-8000-7cadb881d0de",
+        "created": "2026-12-08T01:27:49.117017Z",
+        "updated": "2026-12-08T01:27:49.117018Z",
+        "name": "observant-stallion",
+        "flow_id": "8fd48415-1921-42c5-847b-3f2ce63be81a",
+        "flow_name": "telco-churn-dataops-pipeline",
+        "flow_version": null,
+        "state_id": "06b175d1-50d6-76a9-8000-28d9ff1d3698",
+        "deployment_id": "3516c8b9-70d8-4495-aa77-ca0b50ee1a4c",
+        "deployment_version_id": "06b175d1-4a5d-7081-8000-9a06feb28029",
+        "deployment_version_info": {
+          "type": "prefect:simple",
+          "version": "1.0.0"
+        },
+        "deployment_version": "1.0.0",
+        "work_queue_id": null,
+        "work_queue_name": null,
+        "parameters": {},
+        "idempotency_key": "scheduled 3516c8b9-70d8-4495-aa77-ca0b50ee1a4c acc80c2b-bd39-47bf-9667-9aef41d399cd 2026-12-08 01:36:00+00:00",
+        "context": {},
+        "empirical_policy": {
+          "max_retries": 0,
+          "retry_delay_seconds": 0.0,
+          "retries": null,
+          "retry_delay": null,
+          "pause_keys": [],
+          "resuming": false,
+          "retry_type": null
+        },
+        "tags": [
+          "auto-scheduled",
+          "assignment-1",
+          "dataops",
+          "telco-churn"
+        ],
+        "labels": {
+          "prefect.flow.id": "8fd48415-1921-42c5-847b-3f2ce63be81a",
+          "prefect.deployment.id": "3516c8b9-70d8-4495-aa77-ca0b50ee1a4c"
+        },
+        "parent_task_run_id": null,
+        "state_type": "SCHEDULED",
+        "state_name": "Scheduled",
+        "run_count": 0,
+        "expected_start_time": "2026-12-08T01:36:00Z",
+        "next_scheduled_start_time": "2026-12-08T01:36:00Z",
+        "start_time": null,
+        "end_time": null,
+        "total_run_time": 0.0,
+        "estimated_run_time": 0.0,
+        "estimated_start_time_delta": 0.0,
+        "auto_scheduled": true,
+        "infrastructure_document_id": null,
+        "infrastructure_pid": null,
+        "created_by": {
+          "id": "acc80c2b-bd39-47bf-9667-9aef41d399cd",
+          "type": "SCHEDULE",
+          "display_value": "_InternalCronSchedule"
+        },
+        "work_pool_id": null,
+        "work_pool_name": null,
+        "state": {
+          "id": "06b175d1-50d6-76a9-8000-28d9ff1d3698",
+          "type": "SCHEDULED",
+          "name": "Scheduled",
+          "timestamp": "2026-12-08T01:27:49.052362Z",
+          "message": "Flow run scheduled",
+          "data": null,
+          "state_details": {
+            "flow_run_id": null,
+            "task_run_id": null,
+            "child_flow_run_id": null,
+            "scheduled_time": "2026-12-08T01:36:00Z",
+            "cache_key": null,
+            "cache_expiration": null,
+            "deferred": null,
+            "untrackable_result": false,
+            "pause_timeout": null,
+            "pause_reschedule": false,
+            "pause_key": null,
+            "run_input_keyset": null,
+            "refresh_cache": null,
+            "retriable": null,
+            "transition_id": null,
+            "task_parameters_id": null,
+            "traceparent": null,
+            "deployment_concurrency_lease_id": null,
+            "failure_code": null
+          }
+        },
+        "job_variables": {}
+      },
+      {
+        "id": "06b175d1-50d6-792c-8000-142bc0fe97ec",
+        "created": "2026-12-08T01:27:49.117027Z",
+        "updated": "2026-12-08T01:27:49.117027Z",
+        "name": "dexterous-armadillo",
+        "flow_id": "8fd48415-1921-42c5-847b-3f2ce63be81a",
+        "flow_name": "telco-churn-dataops-pipeline",
+        "flow_version": null,
+        "state_id": "06b175d1-50d6-79ab-8000-a5b2d3bfb31f",
+        "deployment_id": "3516c8b9-70d8-4495-aa77-ca0b50ee1a4c",
+        "deployment_version_id": "06b175d1-4a5d-7081-8000-9a06feb28029",
+        "deployment_version_info": {
+          "type": "prefect:simple",
+          "version": "1.0.0"
+        },
+        "deployment_version": "1.0.0",
+        "work_queue_id": null,
+        "work_queue_name": null,
+        "parameters": {},
+        "idempotency_key": "scheduled 3516c8b9-70d8-4495-aa77-ca0b50ee1a4c acc80c2b-bd39-47bf-9667-9aef41d399cd 2026-12-08 01:38:00+00:00",
+        "context": {},
+        "empirical_policy": {
+          "max_retries": 0,
+          "retry_delay_seconds": 0.0,
+          "retries": null,
+          "retry_delay": null,
+          "pause_keys": [],
+          "resuming": false,
+          "retry_type": null
+        },
+        "tags": [
+          "auto-scheduled",
+          "assignment-1",
+          "dataops",
+          "telco-churn"
+        ],
+        "labels": {
+          "prefect.flow.id": "8fd48415-1921-42c5-847b-3f2ce63be81a",
+          "prefect.deployment.id": "3516c8b9-70d8-4495-aa77-ca0b50ee1a4c"
+        },
+        "parent_task_run_id": null,
+        "state_type": "SCHEDULED",
+        "state_name": "Scheduled",
+        "run_count": 0,
+        "expected_start_time": "2026-12-08T01:38:00Z",
+        "next_scheduled_start_time": "2026-12-08T01:38:00Z",
+        "start_time": null,
+        "end_time": null,
+        "total_run_time": 0.0,
+        "estimated_run_time": 0.0,
+        "estimated_start_time_delta": 0.0,
+        "auto_scheduled": true,
+        "infrastructure_document_id": null,
+        "infrastructure_pid": null,
+        "created_by": {
+          "id": "acc80c2b-bd39-47bf-9667-9aef41d399cd",
+          "type": "SCHEDULE",
+          "display_value": "_InternalCronSchedule"
+        },
+        "work_pool_id": null,
+        "work_pool_name": null,
+        "state": {
+          "id": "06b175d1-50d6-79ab-8000-a5b2d3bfb31f",
+          "type": "SCHEDULED",
+          "name": "Scheduled",
+          "timestamp": "2026-12-08T01:27:49.052418Z",
+          "message": "Flow run scheduled",
+          "data": null,
+          "state_details": {
+            "flow_run_id": null,
+            "task_run_id": null,
+            "child_flow_run_id": null,
+            "scheduled_time": "2026-12-08T01:38:00Z",
+            "cache_key": null,
+            "cache_expiration": null,
+            "deferred": null,
+            "untrackable_result": false,
+            "pause_timeout": null,
+            "pause_reschedule": false,
+            "pause_key": null,
+            "run_input_keyset": null,
+            "refresh_cache": null,
+            "retriable": null,
+            "transition_id": null,
+            "task_parameters_id": null,
+            "traceparent": null,
+            "deployment_concurrency_lease_id": null,
+            "failure_code": null
+          }
+        },
+        "job_variables": {}
+      }
+    ]
+  },
+  {
+    "name": "Count completed flow runs",
+    "method": "POST",
+    "url": "https://api.prefect.cloud/api/accounts/12b78a30-b0a6-4170-b1c2-54972e90a911/workspaces/5ac4202d-9f75-45b3-a060-fad6ad29027b/flow_runs/count",
+    "request_body": {
+      "flow_runs": {
+        "deployment_id": {
+          "any_": [
+            "3516c8b9-70d8-4495-aa77-ca0b50ee1a4c"
+          ]
+        },
+        "state": {
+          "type": {
+            "any_": [
+              "COMPLETED"
+            ]
+          }
+        }
+      }
+    },
+    "expected_status": "200",
+    "status": 200,
+    "passed": true,
+    "elapsed_ms": 357.3,
+    "response": 48
+  },
+  {
+    "name": "Count failed flow runs",
+    "method": "POST",
+    "url": "https://api.prefect.cloud/api/accounts/12b78a30-b0a6-4170-b1c2-54972e90a911/workspaces/5ac4202d-9f75-45b3-a060-fad6ad29027b/flow_runs/count",
+    "request_body": {
+      "flow_runs": {
+        "deployment_id": {
+          "any_": [
+            "3516c8b9-70d8-4495-aa77-ca0b50ee1a4c"
+          ]
+        },
+        "state": {
+          "type": {
+            "any_": [
+              "FAILED"
+            ]
+          }
+        }
+      }
+    },
+    "expected_status": "200",
+    "status": 200,
+    "passed": true,
+    "elapsed_ms": 379.0,
+    "response": 0
+  },
+  {
+    "name": "Count scheduled flow runs",
+    "method": "POST",
+    "url": "https://api.prefect.cloud/api/accounts/12b78a30-b0a6-4170-b1c2-54972e90a911/workspaces/5ac4202d-9f75-45b3-a060-fad6ad29027b/flow_runs/count",
+    "request_body": {
+      "flow_runs": {
+        "deployment_id": {
+          "any_": [
+            "3516c8b9-70d8-4495-aa77-ca0b50ee1a4c"
+          ]
+        },
+        "state": {
+          "type": {
+            "any_": [
+              "SCHEDULED"
+            ]
+          }
+        }
+      }
+    },
+    "expected_status": "200",
+    "status": 200,
+    "passed": true,
+    "elapsed_ms": 349.0,
+    "response": 752
+  },
+  {
+    "name": "Count running flow runs",
+    "method": "POST",
+    "url": "https://api.prefect.cloud/api/accounts/12b78a30-b0a6-4170-b1c2-54972e90a911/workspaces/5ac4202d-9f75-45b3-a060-fad6ad29027b/flow_runs/count",
+    "request_body": {
+      "flow_runs": {
+        "deployment_id": {
+          "any_": [
+            "3516c8b9-70d8-4495-aa77-ca0b50ee1a4c"
+          ]
+        },
+        "state": {
+          "type": {
+            "any_": [
+              "RUNNING"
+            ]
+          }
+        }
+      }
+    },
+    "expected_status": "200",
+    "status": 200,
+    "passed": true,
+    "elapsed_ms": 349.9,
+    "response": 2
+  },
+  {
+    "name": "Count crashed flow runs",
+    "method": "POST",
+    "url": "https://api.prefect.cloud/api/accounts/12b78a30-b0a6-4170-b1c2-54972e90a911/workspaces/5ac4202d-9f75-45b3-a060-fad6ad29027b/flow_runs/count",
+    "request_body": {
+      "flow_runs": {
+        "deployment_id": {
+          "any_": [
+            "3516c8b9-70d8-4495-aa77-ca0b50ee1a4c"
+          ]
+        },
+        "state": {
+          "type": {
+            "any_": [
+              "CRASHED"
+            ]
+          }
+        }
+      }
+    },
+    "expected_status": "200",
+    "status": 200,
+    "passed": true,
+    "elapsed_ms": 346.9,
+    "response": 1
+  },
+  {
+    "name": "Read latest artifacts",
+    "method": "POST",
+    "url": "https://api.prefect.cloud/api/accounts/12b78a30-b0a6-4170-b1c2-54972e90a911/workspaces/5ac4202d-9f75-45b3-a060-fad6ad29027b/artifacts/latest/filter",
+    "request_body": {
+      "artifacts": {
+        "key": {
+          "any_": [
+            "telco-pipeline-run-report",
+            "telco-summary-statistics",
+            "telco-missing-values",
+            "telco-data-types",
+            "telco-normalization",
+            "telco-cramers-v",
+            "telco-feature-importance"
+          ]
+        }
+      },
+      "limit": 20
+    },
+    "expected_status": "200",
+    "status": 200,
+    "passed": true,
+    "elapsed_ms": 377.2,
+    "response": [
+      {
+        "id": "b7a5887b-2ff7-4798-97a4-d7800a5a2f81",
+        "created": "2026-12-06T18:35:34.826122Z",
+        "updated": "2026-12-08T01:28:52.117985Z",
+        "key": "telco-pipeline-run-report",
+        "latest_id": "6b2ff075-07a6-4593-825c-45e5e0589178",
+        "type": "markdown",
+        "description": "Per-run DataOps summary",
+        "data": "# Telco churn pipeline run - telco-run-20261208-012844\n*Finished 2026-12-08 01:28:52 UTC in 5.7 s*\n\n| Metric | Value |\n|---|---|\n| Rows ingested | 7,043 |\n| Columns | 21 |\n| Missing cells found | 11 |\n| Values imputed | 11 |\n| Churn rate | 26.54% |\n| Encoded feature count | 38 |\n| Validation ROC-AUC | 0.8418 |\n\n## Top features (Random Forest)\n| Rank | Feature | Importance |\n|---|---|---|\n| 1 | Contract | 0.1752 |\n| 2 | tenure_zscore | 0.1472 |\n| 3 | TotalCharges_zscore | 0.1016 |\n| 4 | OnlineSecurity_No | 0.0842 |\n| 5 | MonthlyCharges_zscore | 0.0632 |\n| 6 | TechSupport_No | 0.0595 |\n| 7 | InternetService_Fiber optic | 0.0524 |\n| 8 | PaymentMethod_Electronic check | 0.0413 |\n| 9 | InternetService_DSL | 0.0246 |\n| 10 | OnlineBackup_No | 0.0212 |\n\n## Strongest categorical associations with churn (Cramer's V)\n| Feature | Cramer's V |\n|---|---|\n| Contract | 0.410 |\n| OnlineSecurity | 0.347 |\n| TechSupport | 0.343 |\n| InternetService | 0.322 |\n| PaymentMethod | 0.303 |\n\n## Churn rate by tenure group\n| Tenure (months) | Customers | Churn rate |\n|---|---|---|\n| 0-12 | 2,186 | 47.4% |\n| 13-24 | 1,024 | 28.7% |\n| 25-36 | 832 | 21.6% |\n| 37-48 | 762 | 19.0% |\n| 49-60 | 832 | 14.4% |\n| 61-72 | 1,407 | 6.6% |",
+        "metadata_": null,
+        "flow_run_id": "06b15b59-b49d-7838-8000-726a1051277f",
+        "task_run_id": "01a25344-9079-7033-9a73-6bf05e1d189d"
+      },
+      {
+        "id": "9d4e1e62-1e79-4488-86fe-a020e14bd310",
+        "created": "2026-12-06T18:35:32.654201Z",
+        "updated": "2026-12-08T01:28:49.796290Z",
+        "key": "telco-feature-importance",
+        "latest_id": "d4c02faf-6b2f-4f73-9107-003f5619ce3f",
+        "type": "table",
+        "description": "Top 15 features (RF + mutual information)",
+        "data": "[{\"feature\": \"Contract\", \"rf_importance\": 0.1752, \"mutual_information\": 0.0985}, {\"feature\": \"tenure_zscore\", \"rf_importance\": 0.1472, \"mutual_information\": 0.0672}, {\"feature\": \"TotalCharges_zscore\", \"rf_importance\": 0.1016, \"mutual_information\": 0.0447}, {\"feature\": \"OnlineSecurity_No\", \"rf_importance\": 0.0842, \"mutual_information\": 0.0614}, {\"feature\": \"MonthlyCharges_zscore\", \"rf_importance\": 0.0632, \"mutual_information\": 0.0398}, {\"feature\": \"TechSupport_No\", \"rf_importance\": 0.0595, \"mutual_information\": 0.0593}, {\"feature\": \"InternetService_Fiber optic\", \"rf_importance\": 0.0524, \"mutual_information\": 0.0478}, {\"feature\": \"PaymentMethod_Electronic check\", \"rf_importance\": 0.0413, \"mutual_information\": 0.0439}, {\"feature\": \"InternetService_DSL\", \"rf_importance\": 0.0246, \"mutual_information\": 0.008}, {\"feature\": \"OnlineBackup_No\", \"rf_importance\": 0.0212, \"mutual_information\": 0.036}, {\"feature\": \"PaperlessBilling\", \"rf_importance\": 0.015, \"mutual_information\": 0.0192}, {\"feature\": \"OnlineSecurity_Yes\", \"rf_importance\": 0.0147, \"mutual_information\": 0.0159}, {\"feature\": \"TechSupport_Yes\", \"rf_importance\": 0.0133, \"mutual_information\": 0.0146}, {\"feature\": \"StreamingTV_No internet service\", \"rf_importance\": 0.0129, \"mutual_information\": 0.0314}, {\"feature\": \"DeviceProtection_No\", \"rf_importance\": 0.0126, \"mutual_information\": 0.0319}]",
+        "metadata_": null,
+        "flow_run_id": "06b15b59-b49d-7838-8000-726a1051277f",
+        "task_run_id": "01a25344-8457-7456-9c08-f2df1e35aac6"
+      },
+      {
+        "id": "4ee0962c-1544-42e1-a2f7-7ec0f39e9895",
+        "created": "2026-12-06T18:35:30.869472Z",
+        "updated": "2026-12-08T01:28:51.187731Z",
+        "key": "telco-normalization",
+        "latest_id": "8079e4e5-53e0-4d99-82e3-a31ab1543a61",
+        "type": "table",
+        "description": "Normalization check (Min-Max and Z-score)",
+        "data": "[{\"feature\": \"tenure\", \"raw_min\": 0.0, \"raw_max\": 72.0, \"raw_mean\": 32.3711, \"minmax_min\": 0.0, \"minmax_max\": 1.0, \"zscore_mean\": -0.0, \"zscore_std\": 1.0}, {\"feature\": \"MonthlyCharges\", \"raw_min\": 18.25, \"raw_max\": 118.75, \"raw_mean\": 64.7617, \"minmax_min\": 0.0, \"minmax_max\": 1.0, \"zscore_mean\": -0.0, \"zscore_std\": 1.0}, {\"feature\": \"TotalCharges\", \"raw_min\": 18.8, \"raw_max\": 8684.8, \"raw_mean\": 2281.9169, \"minmax_min\": 0.0, \"minmax_max\": 1.0, \"zscore_mean\": -0.0, \"zscore_std\": 1.0}]",
+        "metadata_": null,
+        "flow_run_id": "06b15b59-b49c-7ba9-8000-73d8b6b964ce",
+        "task_run_id": "01a25344-8c98-7681-8b9a-ddd169f4f575"
+      },
+      {
+        "id": "4ede918c-d415-4423-8fe8-a245061d3fc5",
+        "created": "2026-12-06T18:35:31.424303Z",
+        "updated": "2026-12-08T01:28:51.842638Z",
+        "key": "telco-cramers-v",
+        "latest_id": "0b47d139-a2c4-4f03-a5b4-f336b136893f",
+        "type": "table",
+        "description": "Categorical association with Churn (Cramer's V)",
+        "data": "[{\"feature\": \"Contract\", \"cramers_v\": 0.4101, \"chi2_p_value\": 0.0}, {\"feature\": \"OnlineSecurity\", \"cramers_v\": 0.3474, \"chi2_p_value\": 0.0}, {\"feature\": \"TechSupport\", \"cramers_v\": 0.3429, \"chi2_p_value\": 0.0}, {\"feature\": \"InternetService\", \"cramers_v\": 0.3225, \"chi2_p_value\": 0.0}, {\"feature\": \"PaymentMethod\", \"cramers_v\": 0.3034, \"chi2_p_value\": 0.0}, {\"feature\": \"OnlineBackup\", \"cramers_v\": 0.2923, \"chi2_p_value\": 0.0}, {\"feature\": \"DeviceProtection\", \"cramers_v\": 0.2816, \"chi2_p_value\": 0.0}, {\"feature\": \"StreamingMovies\", \"cramers_v\": 0.231, \"chi2_p_value\": 0.0}, {\"feature\": \"StreamingTV\", \"cramers_v\": 0.2305, \"chi2_p_value\": 0.0}, {\"feature\": \"PaperlessBilling\", \"cramers_v\": 0.1915, \"chi2_p_value\": 0.0}, {\"feature\": \"Dependents\", \"cramers_v\": 0.1639, \"chi2_p_value\": 0.0}, {\"feature\": \"SeniorCitizen\", \"cramers_v\": 0.1505, \"chi2_p_value\": 0.0}, {\"feature\": \"Partner\", \"cramers_v\": 0.1501, \"chi2_p_value\": 0.0}, {\"feature\": \"MultipleLines\", \"cramers_v\": 0.0401, \"chi2_p_value\": 0.0035}, {\"feature\": \"PhoneService\", \"cramers_v\": 0.0114, \"chi2_p_value\": 0.3388}, {\"feature\": \"gender\", \"cramers_v\": 0.0083, \"chi2_p_value\": 0.4866}]",
+        "metadata_": null,
+        "flow_run_id": "06b15b59-b49c-7ba9-8000-73d8b6b964ce",
+        "task_run_id": "01a25344-8e6e-7349-9412-3d38a366c4cb"
+      },
+      {
+        "id": "492d95cf-a1cd-442c-80d3-de1bead4e5b4",
+        "created": "2026-12-06T18:35:30.059794Z",
+        "updated": "2026-12-08T01:28:50.307322Z",
+        "key": "telco-summary-statistics",
+        "latest_id": "902af4db-3005-4876-86f4-4dd4d959d61c",
+        "type": "table",
+        "description": "Numeric summary statistics",
+        "data": "[{\"feature\": \"SeniorCitizen\", \"count\": 7043.0, \"mean\": 0.1621, \"std\": 0.3686, \"min\": 0.0, \"25%\": 0.0, \"50%\": 0.0, \"75%\": 0.0, \"max\": 1.0, \"skew\": 1.8336}, {\"feature\": \"tenure\", \"count\": 7043.0, \"mean\": 32.3711, \"std\": 24.5595, \"min\": 0.0, \"25%\": 9.0, \"50%\": 29.0, \"75%\": 55.0, \"max\": 72.0, \"skew\": 0.2395}, {\"feature\": \"MonthlyCharges\", \"count\": 7043.0, \"mean\": 64.7617, \"std\": 30.09, \"min\": 18.25, \"25%\": 35.5, \"50%\": 70.35, \"75%\": 89.85, \"max\": 118.75, \"skew\": -0.2205}, {\"feature\": \"TotalCharges\", \"count\": 7032.0, \"mean\": 2283.3004, \"std\": 2266.7714, \"min\": 18.8, \"25%\": 401.45, \"50%\": 1397.475, \"75%\": 3794.7375, \"max\": 8684.8, \"skew\": 0.9616}]",
+        "metadata_": null,
+        "flow_run_id": "06b15b59-b49c-7ba9-8000-73d8b6b964ce",
+        "task_run_id": "01a25344-8922-70c0-afc7-f7085db67258"
+      },
+      {
+        "id": "07a726aa-f29b-4c79-89ae-977c24eaa3e5",
+        "created": "2026-12-06T18:35:30.479962Z",
+        "updated": "2026-12-08T01:28:50.753097Z",
+        "key": "telco-data-types",
+        "latest_id": "ca475773-c208-4efd-8bbd-6cb6b117a2e0",
+        "type": "table",
+        "description": "Column data types after type correction",
+        "data": "[{\"column\": \"customerID\", \"dtype\": \"object\", \"unique_values\": 7043}, {\"column\": \"gender\", \"dtype\": \"object\", \"unique_values\": 2}, {\"column\": \"SeniorCitizen\", \"dtype\": \"int64\", \"unique_values\": 2}, {\"column\": \"Partner\", \"dtype\": \"object\", \"unique_values\": 2}, {\"column\": \"Dependents\", \"dtype\": \"object\", \"unique_values\": 2}, {\"column\": \"tenure\", \"dtype\": \"int64\", \"unique_values\": 73}, {\"column\": \"PhoneService\", \"dtype\": \"object\", \"unique_values\": 2}, {\"column\": \"MultipleLines\", \"dtype\": \"object\", \"unique_values\": 3}, {\"column\": \"InternetService\", \"dtype\": \"object\", \"unique_values\": 3}, {\"column\": \"OnlineSecurity\", \"dtype\": \"object\", \"unique_values\": 3}, {\"column\": \"OnlineBackup\", \"dtype\": \"object\", \"unique_values\": 3}, {\"column\": \"DeviceProtection\", \"dtype\": \"object\", \"unique_values\": 3}, {\"column\": \"TechSupport\", \"dtype\": \"object\", \"unique_values\": 3}, {\"column\": \"StreamingTV\", \"dtype\": \"object\", \"unique_values\": 3}, {\"column\": \"StreamingMovies\", \"dtype\": \"object\", \"unique_values\": 3}, {\"column\": \"Contract\", \"dtype\": \"object\", \"unique_values\": 3}, {\"column\": \"PaperlessBilling\", \"dtype\": \"object\", \"unique_values\": 2}, {\"column\": \"PaymentMethod\", \"dtype\": \"object\", \"unique_values\": 4}, {\"column\": \"MonthlyCharges\", \"dtype\": \"float64\", \"unique_values\": 1585}, {\"column\": \"TotalCharges\", \"dtype\": \"float64\", \"unique_values\": 6531}, {\"column\": \"Churn\", \"dtype\": \"object\", \"unique_values\": 2}]",
+        "metadata_": null,
+        "flow_run_id": "06b15b59-b49c-7ba9-8000-73d8b6b964ce",
+        "task_run_id": "01a25344-8b19-72d8-aef3-f7c11d5e7e4a"
+      },
+      {
+        "id": "04251ff3-43b1-494b-b2c1-b585a3b7f6d2",
+        "created": "2026-12-06T18:35:29.579753Z",
+        "updated": "2026-12-08T01:28:49.874726Z",
+        "key": "telco-missing-values",
+        "latest_id": "470ee907-ee50-4161-b314-aee99688a3a7",
+        "type": "table",
+        "description": "Missing value check (blank strings + NaN)",
+        "data": "[{\"column\": \"customerID\", \"blank_strings\": 0, \"missing_after_type_fix\": 0, \"missing_pct\": 0.0}, {\"column\": \"gender\", \"blank_strings\": 0, \"missing_after_type_fix\": 0, \"missing_pct\": 0.0}, {\"column\": \"SeniorCitizen\", \"blank_strings\": 0, \"missing_after_type_fix\": 0, \"missing_pct\": 0.0}, {\"column\": \"Partner\", \"blank_strings\": 0, \"missing_after_type_fix\": 0, \"missing_pct\": 0.0}, {\"column\": \"Dependents\", \"blank_strings\": 0, \"missing_after_type_fix\": 0, \"missing_pct\": 0.0}, {\"column\": \"tenure\", \"blank_strings\": 0, \"missing_after_type_fix\": 0, \"missing_pct\": 0.0}, {\"column\": \"PhoneService\", \"blank_strings\": 0, \"missing_after_type_fix\": 0, \"missing_pct\": 0.0}, {\"column\": \"MultipleLines\", \"blank_strings\": 0, \"missing_after_type_fix\": 0, \"missing_pct\": 0.0}, {\"column\": \"InternetService\", \"blank_strings\": 0, \"missing_after_type_fix\": 0, \"missing_pct\": 0.0}, {\"column\": \"OnlineSecurity\", \"blank_strings\": 0, \"missing_after_type_fix\": 0, \"missing_pct\": 0.0}, {\"column\": \"OnlineBackup\", \"blank_strings\": 0, \"missing_after_type_fix\": 0, \"missing_pct\": 0.0}, {\"column\": \"DeviceProtection\", \"blank_strings\": 0, \"missing_after_type_fix\": 0, \"missing_pct\": 0.0}, {\"column\": \"TechSupport\", \"blank_strings\": 0, \"missing_after_type_fix\": 0, \"missing_pct\": 0.0}, {\"column\": \"StreamingTV\", \"blank_strings\": 0, \"missing_after_type_fix\": 0, \"missing_pct\": 0.0}, {\"column\": \"StreamingMovies\", \"blank_strings\": 0, \"missing_after_type_fix\": 0, \"missing_pct\": 0.0}, {\"column\": \"Contract\", \"blank_strings\": 0, \"missing_after_type_fix\": 0, \"missing_pct\": 0.0}, {\"column\": \"PaperlessBilling\", \"blank_strings\": 0, \"missing_after_type_fix\": 0, \"missing_pct\": 0.0}, {\"column\": \"PaymentMethod\", \"blank_strings\": 0, \"missing_after_type_fix\": 0, \"missing_pct\": 0.0}, {\"column\": \"MonthlyCharges\", \"blank_strings\": 0, \"missing_after_type_fix\": 0, \"missing_pct\": 0.0}, {\"column\": \"TotalCharges\", \"blank_strings\": 11, \"missing_after_type_fix\": 11, \"missing_pct\": 0.156}, {\"column\": \"Churn\", \"blank_strings\": 0, \"missing_after_type_fix\": 0, \"missing_pct\": 0.0}]",
+        "metadata_": null,
+        "flow_run_id": "06b15b59-b49c-7ba9-8000-73d8b6b964ce",
+        "task_run_id": "01a25344-871e-769b-8bdd-b457ba9908df"
+      }
+    ]
+  },
+  {
+    "name": "Create ad-hoc flow run from deployment",
+    "method": "POST",
+    "url": "https://api.prefect.cloud/api/accounts/12b78a30-b0a6-4170-b1c2-54972e90a911/workspaces/5ac4202d-9f75-45b3-a060-fad6ad29027b/deployments/3516c8b9-70d8-4495-aa77-ca0b50ee1a4c/create_flow_run",
+    "request_body": {
+      "name": "api-triggered-012852",
+      "tags": [
+        "triggered-via-api"
+      ]
+    },
+    "expected_status": "201",
+    "status": 201,
+    "passed": true,
+    "elapsed_ms": 440.3,
+    "response": {
+      "id": "06b175d5-501e-73aa-8000-d85299872a7e",
+      "created": "2026-12-08T01:28:53.006422Z",
+      "updated": "2026-12-08T01:28:52.995755Z",
+      "name": "api-triggered-012852",
+      "flow_id": "8fd48415-1921-42c5-847b-3f2ce63be81a",
+      "flow_name": "telco-churn-dataops-pipeline",
+      "flow_version": null,
+      "state_id": "06b175d5-5006-71c1-8000-4b3996265b59",
+      "deployment_id": "3516c8b9-70d8-4495-aa77-ca0b50ee1a4c",
+      "deployment_version_id": "06b175d1-4a5d-7081-8000-9a06feb28029",
+      "deployment_version_info": {
+        "type": "prefect:simple",
+        "version": "1.0.0"
+      },
+      "deployment_version": "1.0.0",
+      "work_queue_id": null,
+      "work_queue_name": null,
+      "parameters": {},
+      "idempotency_key": null,
+      "context": {},
+      "empirical_policy": {
+        "max_retries": 0,
+        "retry_delay_seconds": 0.0,
+        "retries": null,
+        "retry_delay": null,
+        "pause_keys": [],
+        "resuming": false,
+        "retry_type": null
+      },
+      "tags": [
+        "telco-churn",
+        "assignment-1",
+        "triggered-via-api",
+        "dataops"
+      ],
+      "labels": {
+        "prefect.flow.id": "8fd48415-1921-42c5-847b-3f2ce63be81a",
+        "prefect.flow.name": "telco-churn-dataops-pipeline",
+        "prefect.deployment.id": "3516c8b9-70d8-4495-aa77-ca0b50ee1a4c",
+        "prefect.deployment.name": "telco-churn-every-2-min",
+        "prefect.deployment.version": "1.0.0",
+        "prefect.deployment.version-id": "06b175d1-4a5d-7081-8000-9a06feb28029",
+        "prefect.deployment.version-type": "prefect:simple"
+      },
+      "parent_task_run_id": null,
+      "state_type": "SCHEDULED",
+      "state_name": "Scheduled",
+      "run_count": 0,
+      "expected_start_time": "2026-12-08T01:28:53.001475Z",
+      "next_scheduled_start_time": "2026-12-08T01:28:53.001475Z",
+      "start_time": null,
+      "end_time": null,
+      "total_run_time": 0.0,
+      "estimated_run_time": 0.0,
+      "estimated_start_time_delta": 0.087688,
+      "auto_scheduled": false,
+      "infrastructure_document_id": null,
+      "infrastructure_pid": null,
+      "created_by": {
+        "id": "9ff42ea5-8330-4ad1-87dd-9ac6e3ea201e",
+        "type": "USER",
+        "display_value": "gamma5-glashow-terminus"
+      },
+      "work_pool_id": null,
+      "work_pool_name": null,
+      "state": {
+        "id": "06b175d5-5006-71c1-8000-4b3996265b59",
+        "type": "SCHEDULED",
+        "name": "Scheduled",
+        "timestamp": "2026-12-08T01:28:53.001518Z",
+        "message": null,
+        "data": null,
+        "state_details": {
+          "flow_run_id": "06b175d5-501e-73aa-8000-d85299872a7e",
+          "task_run_id": null,
+          "child_flow_run_id": null,
+          "scheduled_time": "2026-12-08T01:28:53.001475Z",
+          "cache_key": null,
+          "cache_expiration": null,
+          "deferred": null,
+          "untrackable_result": false,
+          "pause_timeout": null,
+          "pause_reschedule": false,
+          "pause_key": null,
+          "run_input_keyset": null,
+          "refresh_cache": null,
+          "retriable": null,
+          "transition_id": null,
+          "task_parameters_id": null,
+          "traceparent": null,
+          "deployment_concurrency_lease_id": null,
+          "failure_code": null
+        }
+      },
+      "job_variables": {}
+    }
+  },
+  {
+    "name": "Unknown flow id returns 404",
+    "method": "GET",
+    "url": "https://api.prefect.cloud/api/accounts/12b78a30-b0a6-4170-b1c2-54972e90a911/workspaces/5ac4202d-9f75-45b3-a060-fad6ad29027b/flows/00000000-0000-0000-0000-000000000000",
+    "request_body": null,
+    "expected_status": "404",
+    "status": 404,
+    "passed": true,
+    "elapsed_ms": 332.4,
+    "response": {
+      "detail": "Flow not found"
+    }
+  },
+  {
+    "name": "Unknown deployment id returns 404",
+    "method": "GET",
+    "url": "https://api.prefect.cloud/api/accounts/12b78a30-b0a6-4170-b1c2-54972e90a911/workspaces/5ac4202d-9f75-45b3-a060-fad6ad29027b/deployments/00000000-0000-0000-0000-000000000000",
+    "request_body": null,
+    "expected_status": "404",
+    "status": 404,
+    "passed": true,
+    "elapsed_ms": 351.5,
+    "response": {
+      "detail": "Deployment not found"
+    }
+  },
+  {
+    "name": "Invalid body returns 422",
+    "method": "POST",
+    "url": "https://api.prefect.cloud/api/accounts/12b78a30-b0a6-4170-b1c2-54972e90a911/workspaces/5ac4202d-9f75-45b3-a060-fad6ad29027b/flow_runs/filter",
+    "request_body": {
+      "limit": "not-a-number"
+    },
+    "expected_status": "422",
+    "status": 422,
+    "passed": true,
+    "elapsed_ms": 319.4,
+    "response": {
+      "exception_message": "Invalid request received.",
+      "exception_detail": [
+        {
+          "type": "int_parsing",
+          "loc": [
+            "body",
+            "limit"
+          ],
+          "msg": "Input should be a valid integer, unable to parse string as an integer",
+          "input": "not-a-number"
+        }
+      ],
+      "request_body": {
+        "limit": "not-a-number"
+      }
+    }
+  },
+  {
+    "name": "Invalid API key is rejected (401)",
+    "method": "POST",
+    "url": "https://api.prefect.cloud/api/accounts/12b78a30-b0a6-4170-b1c2-54972e90a911/workspaces/5ac4202d-9f75-45b3-a060-fad6ad29027b/flows/filter",
+    "request_body": {
+      "limit": 1
+    },
+    "expected_status": "401/403",
+    "status": 401,
+    "passed": true,
+    "elapsed_ms": 313.9,
+    "response": {
+      "detail": "Invalid authentication credentials"
+    }
+  }
+]

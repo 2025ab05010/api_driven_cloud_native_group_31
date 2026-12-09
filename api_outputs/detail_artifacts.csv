@@ -1,0 +1,8 @@
+key,type,description,updated
+telco-pipeline-run-report,markdown,Per-run DataOps summary,2026-12-08 01:28:52 UTC
+telco-feature-importance,table,Top 15 features (RF + mutual information),2026-12-08 01:28:49 UTC
+telco-normalization,table,Normalization check (Min-Max and Z-score),2026-12-08 01:28:51 UTC
+telco-cramers-v,table,Categorical association with Churn (Cramer's V),2026-12-08 01:28:51 UTC
+telco-summary-statistics,table,Numeric summary statistics,2026-12-08 01:28:50 UTC
+telco-data-types,table,Column data types after type correction,2026-12-08 01:28:50 UTC
+telco-missing-values,table,Missing value check (blank strings + NaN),2026-12-08 01:28:49 UTC

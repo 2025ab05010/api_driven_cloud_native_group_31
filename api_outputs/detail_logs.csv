@@ -1,0 +1,41 @@
+timestamp,level,message
+2026-12-06 19:34:07 UTC,INFO,Beginning flow run 'telco-run-20261206-193405' for flow 'telco-churn-dataops-pipeline'
+2026-12-06 19:34:07 UTC,INFO,==== telco-churn-dataops-pipeline started (telco-run-20261206-193405) | schedule '*/2 * * * *' ====
+2026-12-06 19:34:07 UTC,INFO,"[INGEST] 7,043 rows x 21 columns from local snapshot of Kaggle dataset (file=WA_Fn-UseC_-Telco-Customer-Churn."
+2026-12-06 19:34:07 UTC,INFO,Finished in state Completed()
+2026-12-06 19:34:07 UTC,INFO,"[VALIDATE] schema OK (21 expected columns present) | {'rows': 7043, 'columns': 21, 'duplicate_rows': 0, 'dupli"
+2026-12-06 19:34:07 UTC,INFO,Finished in state Completed()
+2026-12-06 19:34:07 UTC,INFO,"[MISSING] total missing cells=11; columns affected: [{'column': 'TotalCharges', 'missing_after_type_fix': 11}]"
+2026-12-06 19:34:07 UTC,INFO,[MISSING] 11 of the missing TotalCharges rows have tenure = 0 (new customers)
+2026-12-06 19:34:07 UTC,INFO,Finished in state Completed()
+2026-12-06 19:34:07 UTC,INFO,[SUMMARY] numeric summary statistics:
+2026-12-06 19:34:07 UTC,INFO,[SUMMARY] categorical summary:
+2026-12-06 19:34:07 UTC,INFO,[SUMMARY] target 'Churn': churn rate = 26.54%
+2026-12-06 19:34:08 UTC,INFO,Finished in state Completed()
+2026-12-06 19:34:08 UTC,INFO,"[IMPUTE] imputed={'TotalCharges': {'missing': 11, 'strategy': 'median', 'value': 1397.475}} | remaining missin"
+2026-12-06 19:34:08 UTC,INFO,Finished in state Completed()
+2026-12-06 19:34:08 UTC,INFO,[DTYPES]
+2026-12-06 19:34:08 UTC,INFO,Finished in state Completed()
+2026-12-06 19:34:08 UTC,INFO,"[NORMALIZE] Min-Max [0,1] and Z-score scaling applied:"
+2026-12-06 19:34:08 UTC,INFO,Finished in state Completed()
+2026-12-06 19:34:09 UTC,INFO,[CORRELATION] Pearson matrix:
+2026-12-06 19:34:09 UTC,INFO,"[CORRELATION] strongest numeric pairs: {('tenure', 'TotalCharges'): 0.825, ('MonthlyCharges', 'TotalCharges'):"
+2026-12-06 19:34:09 UTC,INFO,[CORRELATION] point-biserial (numeric vs Churn):
+2026-12-06 19:34:09 UTC,INFO,[CORRELATION] Cramer's V top 8 (categorical vs Churn):
+2026-12-06 19:34:09 UTC,INFO,"[CORRELATION] ANOVA p-values: {'MonthlyCharges~InternetService': 0.0, 'tenure~Contract': 0.0}"
+2026-12-06 19:34:09 UTC,INFO,Finished in state Completed()
+2026-12-06 19:34:09 UTC,INFO,[BINNING] churn rate by tenure_group:
+2026-12-06 19:34:09 UTC,INFO,[BINNING] churn rate by monthly_charge_band:
+2026-12-06 19:34:09 UTC,INFO,[BINNING] churn rate by total_charge_bin:
+2026-12-06 19:34:09 UTC,INFO,Finished in state Completed()
+2026-12-06 19:34:09 UTC,INFO,"[ENCODE] label-encoded 5 binary columns, ordinal-encoded Contract, one-hot encoded 9 nominal columns -> X shap"
+2026-12-06 19:34:09 UTC,INFO,Finished in state Completed()
+2026-12-06 19:34:10 UTC,INFO,[FEATURES] top 10 features (Random Forest Gini importance):
+2026-12-06 19:34:10 UTC,INFO,[FEATURES] hold-out ROC-AUC of validation model = 0.8418
+2026-12-06 19:34:10 UTC,INFO,Finished in state Completed()
+2026-12-06 19:34:12 UTC,INFO,[VISUALIZE] 6 charts written to C:\Users\Asus\API-Driven cloud\Assignment\outputs\runs\telco-run-20261206-1934
+2026-12-06 19:34:12 UTC,INFO,Finished in state Completed()
+2026-12-06 19:34:12 UTC,INFO,[SUMMARY] run summary appended to C:\Users\Asus\API-Driven cloud\Assignment\logs\run_history.jsonl
+2026-12-06 19:34:12 UTC,INFO,Finished in state Completed()
+2026-12-06 19:34:12 UTC,INFO,"==== pipeline finished in 5.22 s | {'run_name': 'telco-run-20261206-193405', 'started_at_utc': '2026-12-06 19:"
+2026-12-06 19:34:14 UTC,INFO,Finished in state Completed()

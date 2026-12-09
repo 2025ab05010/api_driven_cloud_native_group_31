@@ -1,0 +1,14 @@
+task,state,duration_s
+01-ingest-data-d35,Completed,0.032
+02-validate-data-85f,Completed,0.016
+03-check-missing-values-42b,Completed,0.484
+04-summary-statistics-125,Completed,0.404
+05-impute-missing-values-7cc,Completed,0.018
+06-report-data-types-1a8,Completed,0.361
+07-normalize-data-28e,Completed,0.389
+08-correlation-analysis-99c,Completed,0.566
+09-binning-a9f,Completed,0.022
+10-encode-features-8a7,Completed,0.041
+11-feature-importance-1c7,Completed,1.116
+12-generate-visualizations-d30,Completed,1.659
+13-publish-run-summary-677,Completed,0.433

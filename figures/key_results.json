@@ -1,0 +1,15 @@
+{
+  "shape": "7,043 rows x 21 columns",
+  "missing": "11 blank TotalCharges -> imputed with median 1397.47",
+  "churn_rate": "26.5% (1,869 of 7,043)",
+  "churn_contract": "42.7% / 11.3% / 2.8%",
+  "churn_internet": "41.9% / 19.0% / 7.4%",
+  "top_payment": "Electronic check (45.3%)",
+  "top_corr": "tenure vs TotalCharges: r = 0.83",
+  "tenure_churn_r": "-0.35",
+  "top_cramers": "Contract (V = 0.41)",
+  "churn_tenure": "47.4% vs 6.6%",
+  "encoded_shape": "7,043 x 38 features",
+  "top_features": "Contract, tenure_zscore, TotalCharges_zscore, OnlineSecurity_No, TechSupport_No",
+  "auc": "0.843 / 0.842"
+}
