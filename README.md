@@ -2,8 +2,6 @@
 
 An end-to-end **Telecom Customer Churn Analysis** and **DataOps automation** project by **Group 31**, combining data preprocessing, exploratory data analysis (EDA), baseline machine learning, automated 2-minute scheduling via **Prefect Cloud**, and REST API integration tested via **Python Requests** and **Postman**.
 
-> 🎥 **Project Walkthrough & Demo Video:** [Watch the Full Demo on Google Drive](https://google.com) *(Replace with your actual shared link)*
-
 ---
 
 ## 📑 Table of Contents
