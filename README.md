@@ -1,155 +1,137 @@
-Group 31 – Assignment 1
+# Telecom Customer Churn Analysis — API-Driven Cloud-Native Solution (Group 31)
 
-Telecom Customer Churn Analysis
+![Python](https://shields.io)
+![Prefect](https://shields.io)
+![Postman](https://shields.io)
+![Scikit-Learn](https://shields.io)
+![Tests](https://shields.io)
 
-1. Introduction
+An end-to-end **Telecom Customer Churn Analysis** and **DataOps automation** project by **Group 31**, combining data preprocessing, exploratory data analysis (EDA), baseline machine learning, automated 2-minute scheduling via **Prefect Cloud**, and REST API integration tested via **Python Requests** and **Postman**.
 
-Hello everyone. We are Group 31, and our project is Telecom Customer Churn Analysis.
+> 🎥 **Project Walkthrough & Demo Video:** [Watch the Full Demo on Google Drive](https://google.com) *(Replace with your actual shared link)*
 
-The main objective of this project is to understand why telecom customers leave a service provider.
+---
 
-We have worked on data preprocessing, exploratory data analysis, DataOps automation using Prefect Cloud, and API integration.
+## 📑 Table of Contents
+1. [Business Understanding & Problem Statement](#-business-understanding--problem-statement)
+2. [System Architecture](#-system-architecture)
+3. [Data Science & ML Workflow](#-data-science--ml-workflow)
+4. [DataOps Automation & Monitoring (Prefect Cloud)](#-dataops-automation--monitoring-prefect-cloud)
+5. [API Integration & Automated Testing](#-api-integration--automated-testing)
+6. [Repository Structure](#-repository-structure)
+7. [Prerequisites & Installation](#-prerequisites--installation)
+8. [Configuration & Secrets Management](#-configuration--secrets-management)
+9. [Usage & Execution Workflows](#-usage--execution-workflows)
+10. [Troubleshooting](#-troubleshooting)
+11. [Contributors & Conclusion](#-contributors--conclusion)
 
-2. Business Understanding
+---
 
-Customer churn is a major challenge for telecom companies.
+## 🎯 Business Understanding & Problem Statement
 
-Our goal is to identify the factors that influence customers to leave, such as:
+Customer churn is a critical challenge in telecommunications. This project investigates why customers leave and automates the analytical pipeline. Key drivers analyzed include:
+- **Customer Tenure** and relationship duration
+- **Monthly & Total Charges**
+- **Contract Type** (Month-to-month vs. long-term)
+- **Payment Method** (Electronic check vs. automatic billing)
+- **Internet & Support Services** (Tech Support, Online Security)
 
-* Customer tenure
-* Monthly charges
-* Contract type
-* Payment method
-* Internet and support services
+---
 
-These insights can help companies improve customer retention.
+## 🏗️ System Architecture
 
-3. Data Ingestion
+![API-driven Cloud Native Solutions – Architecture Diagram](figures/architecture_diagram.png)
 
-We used the Telco Customer Churn dataset from Kaggle.
+The solution features three core layers:
+1. **Data Pipeline (ML/EDA):** Processes the Kaggle Telco dataset across 13 automated tasks.
+2. **Monitoring & Cloud Dashboard:** Tracks run history, status, and logs in Prefect Cloud and local JSON files.
+3. **API Access Layer:** Interacts with Prefect Cloud REST APIs (`HTTP 200`, `201`) and validates tests via Python and Postman.
 
-The dataset contains:
+---
 
-* 7,043 customer records
-* 21 columns
-* Churn as the target variable
+## 📊 Data Science & ML Workflow
 
-We loaded the dataset into Python using Pandas for further analysis.
+* **Dataset:** Public Telco Customer Churn dataset from **Kaggle** (**7,043** records, **21** columns, `Churn` target).
+* **Preprocessing:** Handled 11 missing values in `TotalCharges` via median imputation and applied **MinMaxScaler** / **StandardScaler** scaling.
+* **Key EDA Findings:** ~26.54% overall churn rate; higher churn observed among month-to-month contracts, shorter tenure, higher monthly charges, and lack of technical support. Evaluated baseline **Logistic Regression** and **Random Forest** models.
+* **Recommendations:** Push long-term contracts, target new users early, review high-charge tiers, enhance tech support, and encourage auto-pay.
 
-4. Data Preprocessing
+---
 
-First, we performed basic data checks, including:
+## ⚙️ DataOps Automation & Monitoring (Prefect Cloud)
 
-* Dataset statistics
-* Data types
-* Missing-value analysis
-* Duplicate-record checks
+* **13-Task Modular Flow (`pipeline.py`):** Orchestrates preprocessing, analytics, and reporting.
+* **Deployment:** `telco-churn-every-2-min` scheduled via cron `*/2 * * * *` using `flow.serve()`.
+* **Observability:** Live tracking in Prefect Cloud alongside local activity logs and JSON histories.
 
-We found 11 missing values in the TotalCharges column and handled them using median imputation.
+---
 
-We also applied MinMax scaling and StandardScaler to numerical columns.
+## 🔌 API Integration & Automated Testing
 
-5. Exploratory Data Analysis (EDA)
+Covers 8 Prefect Cloud REST API categories (flow info, deployments, flow runs, run stats, task runs, logs, artifacts, and triggering flow runs) via Python Requests and Postman.
 
-Next, we performed exploratory data analysis to understand customer behaviour.
+| HTTP Status | Scenario Tested | Result |
+| :--- | :--- | :--- |
+| **`200 OK`** | Valid GET/POST queries (flows, deployments, logs, stats) | ✅ Passed |
+| **`201 Created`** | Triggering a new deployment flow run | ✅ Passed |
+| **`401 Unauthorized`** | Missing or invalid `PREFECT_API_KEY` | ✅ Passed |
+| **`404 Not Found`** | Invalid resource or flow ID | ✅ Passed |
+| **`422 Unprocessable Entity`** | Malformed JSON request body | ✅ Passed |
+*(Total: **19/19 checks passed**)*
 
-Some important findings were:
+---
 
-* Around 26.54% of customers had churned.
-* Month-to-month contract customers had a higher churn rate.
-* Customers with shorter tenure were more likely to leave.
-* Customers paying higher monthly charges showed a higher churn rate.
-* Customers without technical support had a higher churn rate.
+## 📁 Repository Structure
 
-We also performed correlation analysis, categorical relationship analysis, binning, encoding, and feature importance analysis.
+* `API_assignment_group_31.ipynb` — Full EDA, preprocessing, and ML notebook
+* `pipeline.py` — Prefect flow and 2-minute cron deployment script
+* `api_client.py` & `fill_report.py` — Python API client and automated report generator
+* `Prefect_Cloud_API.postman_collection 1.json` & `Prefect_Cloud.postman_environment.json` — Postman test suites
+* `api_outputs/`, `data/`, `logs/`, `figures/`, `outputs/` — Data, artifacts, logs, and diagrams
 
-We tested Logistic Regression and Random Forest models to evaluate how well the available features could distinguish churned customers.
+---
 
-6. Business Insights
+## 🛠️ Prerequisites & Installation
 
-Based on our analysis, we identified some important insights:
+```bash
+git clone https://github.com
+cd api_driven_cloud_native_group_31
+python -m venv .venv
+source .venv/bin/activate  # Windows: .venv\Scripts\Activate.ps1
+pip install prefect requests pandas numpy scikit-learn matplotlib seaborn jupyter
+```
 
-* Encourage customers to choose long-term contracts.
-* Focus on retaining new customers.
-* Review pricing for customers with higher monthly charges.
-* Improve technical support services.
-* Encourage automatic payment methods.
+---
 
-These actions may help reduce customer churn.
+## 🔐 Configuration & Secrets Management
 
-7. DataOps Automation Using Prefect
+```bash
+export PREFECT_API_KEY="pnu_your_prefect_cloud_api_key"
+export PREFECT_API_URL="https://prefect.cloud<ACCOUNT_ID>/workspaces/<WORKSPACE_ID>"
+# Or run: prefect cloud login
+```
 
-After completing the analysis, we automated the data pipeline using Prefect Cloud.
+---
 
-Our pipeline contains 13 tasks covering preprocessing, analysis, and reporting.
+## 🚀 Usage & Execution Workflows
 
-This helps us execute the workflow automatically instead of running every step manually.
+1. **Start Prefect Pipeline:** `python pipeline.py`
+2. **Run Python API Tests & Report:** `python api_client.py && python fill_report.py`
+3. **Run Postman Collection:** Import JSON files into Postman, set environment variables, and run collection.
+4. **Open Notebook:** `jupyter notebook API_assignment_group_31.ipynb`
 
-8. Deployment and Scheduling
+---
 
-We created a Prefect deployment named telco-churn-every-2-min.
+## 🔧 Troubleshooting
 
-We configured it to run every two minutes using the cron schedule:
+* **`401 Unauthorized`**: Check or re-export `PREFECT_API_KEY`.
+* **Flow not triggering**: Ensure `python pipeline.py` remains active in your terminal.
+* **Broken image link**: Verify `figures/architecture_diagram.png` exists and is pushed to git.
 
-*/2 * * * *
+---
 
-We used flow.serve() to keep the flow running and serve scheduled executions.
+## 👥 Contributors & Conclusion
 
-9. Monitoring and Logging
+Developed by **Group 31** as an integrated cloud-native data analysis, automation, monitoring, and API solution.
 
-We used Prefect Cloud to monitor the pipeline.
-
-We can view:
-
-* Flow run status
-* Task execution status
-* Execution logs
-* Pipeline history
-* Generated artifacts
-
-We also maintain local activity logs and JSON run history.
-
-This helps us track pipeline execution and identify failures.
-
-10. API Integration
-
-For API integration, we used Prefect Cloud’s built-in REST APIs.
-
-We covered eight categories of API operations:
-
-1. Flow information
-2. Deployment details
-3. Flow runs
-4. Run statistics
-5. Task runs
-6. Logs
-7. Artifacts
-8. Triggering a new flow run
-
-We accessed these APIs using Python Requests and also prepared a Postman collection.
-
-11. API Testing
-
-We tested the APIs using Python Requests and Postman.
-
-We verified successful and negative scenarios.
-
-Some important HTTP status codes we tested were:
-
-* 200 – Successful request
-* 201 – New flow run created
-* 401 – Invalid API key
-* 404 – Invalid resource ID
-* 422 – Invalid request body
-
-Overall, all 19 test checks passed.
-
-12. Conclusion
-
-To conclude, we successfully developed a telecom customer churn analysis workflow.
-
-We performed data preprocessing and exploratory analysis, automated the pipeline using Prefect Cloud, configured scheduled execution, and integrated APIs for accessing pipeline information.
-
-This project demonstrates how data analysis, cloud automation, monitoring, and API integration can work together in a cloud-native solution.
-
-Thank you.
+* **Repository:** [2025ab05010/api_driven_cloud_native_group_31](https://github.com)
